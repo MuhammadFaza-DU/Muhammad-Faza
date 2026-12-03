@@ -18,21 +18,31 @@ registerPageEnhancement("stack", () => {
   let focusInside = false;
   const measure = () => {
     frame = 0;
-    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fixed-header-height")) || 0;
+    const pageStyle = getComputedStyle(document.documentElement);
+    const header = parseFloat(pageStyle.getPropertyValue("--fixed-header-height")) || 0;
     const viewportHeight = window.visualViewport?.height ?? innerHeight;
     const offset = narrow.matches ? 12 : 20;
     const distance = narrow.matches ? 40 : 72;
     const titleSpace = !narrow.matches && heading ? heading.offsetHeight + parseFloat(getComputedStyle(heading).marginBottom) : 0;
     root.parentElement?.style.setProperty("--work-title-space",`${titleSpace}px`);
-    const pin = header + 24 + titleSpace;
     const heights = cards.map(card => card.offsetHeight);
-    const active = !reduced.matches && !focusInside && canStack({
+    const fits = canStack({
       cardHeights:heights, headerHeight:header, viewportHeight, stackOffset:offset, pinGap:24 + titleSpace, bottomClearance:24,
     });
+    // Leave the document in flow if enlarged text leaves less than a short
+    // paragraph and an action below the fixed header.
+    const hasReadingRoom = viewportHeight - header >= 10 * parseFloat(pageStyle.fontSize);
+    const active = !reduced.matches && !focusInside && heights.length > 0
+      && heights.every(height => height > 0) && (fits || hasReadingRoom);
+    const mode = !active ? "flow" : fits ? "active" : "constrained";
+    const pin = header + 24 + (fits ? titleSpace : 0);
+    // A tall card scrolls through its text and action before its bottom edge sticks.
+    const pins = heights.map((height, i) => fits ? pin + i * offset
+      : Math.min(pin + i * offset, viewportHeight - 24 - height));
     const focused = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
     const pinnedCard = cards.findLast((card, i) => {
       const bounds = card.getBoundingClientRect();
-      return bounds.top <= pin + i * offset + 1 && bounds.bottom > pin;
+      return bounds.top <= pins[i] + 1 && bounds.bottom > header;
     });
     const visibleCard = pinnedCard ?? cards.find(card => {
       const bounds = card.getBoundingClientRect();
@@ -40,20 +50,20 @@ registerPageEnhancement("stack", () => {
     });
     const readingAnchor = (focused && root.contains(focused) ? focused : null) ?? visibleCard?.querySelector("h3") ?? visibleCard;
     const before = readingAnchor?.getBoundingClientRect().top;
-    const changed = root.dataset.stack !== (active ? "active" : "flow");
-    root.dataset.stack = active ? "active" : "flow";
+    const changed = root.dataset.stack !== mode;
+    root.dataset.stack = mode;
     root.style.setProperty("--stack-pin",`${pin}px`);
     root.style.setProperty("--stack-offset",`${offset}px`);
     slots.forEach((slot,i) => {
+      slot.style.setProperty("--slot-pin",`${pins[i]}px`);
       slot.style.marginBottom = active ? `${(slots.length - 1 - i) * offset}px` : "";
     });
     spacers.forEach((spacer,i) => { spacer.style.height = `${Math.max(0,distance - (slots.length - i - 1) * offset)}px`; });
     const tops = slots.map(slot => slot.getBoundingClientRect().top);
     const depths = slots.map(() => 0);
     if (active) for (let j = 1; j < slots.length; j++) {
-      const pinBefore = pin + (j - 1) * offset;
-      const start = pinBefore + heights[j - 1];
-      const cover = Math.min(1,Math.max(0,(start - tops[j]) / Math.max(1,heights[j - 1] - offset)));
+      const start = pins[j - 1] + heights[j - 1];
+      const cover = Math.min(1,Math.max(0,(start - tops[j]) / Math.max(1,start - pins[j])));
       for (let i = 0; i < j; i++) depths[i] += cover;
     }
     cards.forEach((card,i) => {
@@ -63,7 +73,7 @@ registerPageEnhancement("stack", () => {
     if (changed && readingAnchor && before !== undefined) {
       window.scrollBy({top:readingAnchor.getBoundingClientRect().top - before,behavior:"instant"});
     }
-    if (heading && active && !narrow.matches) {
+    if (heading && mode === "active" && !narrow.matches) {
       const exit = root.getBoundingClientRect().bottom - heights[heights.length - 1] - titleSpace - (slots.length - 1) * offset;
       heading.style.setProperty("--work-heading-top",`${Math.min(header + 24,exit)}px`);
     } else heading?.style.removeProperty("--work-heading-top");
