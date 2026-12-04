@@ -1,0 +1,252 @@
+[
+  {
+    "id": "tazk",
+    "alt": {
+      "id": "Tiga layar aplikasi Tazk: tugas, timer fokus, dan statistik.",
+      "en": "Three Tazk app screens: tasks, focus timer, and statistics."
+    },
+    "recipe": {
+      "kind": "screens",
+      "background": "#f4f2e8"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/project-screens/tazk-home.webp",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/home.webp",
+        "state": "Repository screenshot, not a new device capture"
+      },
+      {
+        "path": "assets/masters/project-screens/tazk-pomodoro.webp",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/pomodoro.webp",
+        "state": "Repository screenshot, not a new device capture"
+      },
+      {
+        "path": "assets/masters/project-screens/tazk-stats.webp",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/stats.webp",
+        "state": "Repository screenshot, not a new device capture"
+      }
+    ]
+  },
+  {
+    "id": "gamein",
+    "alt": {
+      "id": "Katalog GameIn dengan pencarian, filter, dan daftar game asli.",
+      "en": "GameIn catalog with search, filters, and its actual game listing."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#0a100c"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/gamein-catalog.png",
+        "reference": "https://gamein-8cq.pages.dev/id/katalog/",
+        "state": "Public catalog, 1280x800, scroll0, fonts and visible images ready, 2026-11-15"
+      }
+    ]
+  },
+  {
+    "id": "stackcrate",
+    "alt": {
+      "id": "Penjelajahan aset StackCrate dengan filter kategori dan kartu audio/video.",
+      "en": "StackCrate asset browsing with category filters and audio/video cards."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#211b16"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/stackcrate-catalog.png",
+        "reference": "https://stack-crate.vercel.app/",
+        "state": "Public asset catalog, 1280x800, scroll1170, no authenticated actions, 2026-11-15"
+      }
+    ]
+  },
+  {
+    "id": "capify",
+    "alt": {
+      "id": "Halaman publik Capify untuk alur subtitle video, bukan hasil render yang sudah diuji.",
+      "en": "Capify public video-subtitle landing page, not a verified render result."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#090909"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/capify.png",
+        "reference": "https://capify-v1-demo.vercel.app/",
+        "state": "Public landing, 1280x800, scroll0. Studio reported backend offline; no upload/export tested. 2026-11-15"
+      }
+    ]
+  },
+  {
+    "id": "esp32-laser-door-alarm",
+    "alt": {
+      "id": "ESP32 di samping breadboard dengan fotodioda, buzzer, dan tombol alarm.",
+      "en": "ESP32 beside a breadboard with the photodiode, buzzer, and alarm button."
+    },
+    "recipe": {
+      "kind": "photo",
+      "background": "#30261e",
+      "crop": {
+        "left": 55,
+        "top": 272,
+        "width": 824,
+        "height": 654
+      }
+    },
+    "sources": [
+      {
+        "path": "assets/masters/project-screens/esp32-prototipe-meja.jpg",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/esp32-laser-door-alarm/1959aac1a6948d0e27f3730ee278b97663e105f2/docs/assets/prototipe-meja.jpg",
+        "state": "Physical bench prototype"
+      }
+    ]
+  },
+  {
+    "id": "mariokan",
+    "alt": {
+      "id": "Diagram arsitektur MarioKan untuk FPGA Basys 3, bukti rancangan bukan hardware selesai.",
+      "en": "MarioKan FPGA Basys 3 architecture diagram, design evidence rather than completed hardware."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#ffffff"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/mariokan.png",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/MarioKan/d584d7e876cf2b4025b281f05427e114c2f6abe7/docs/diagram/arsitektur.png",
+        "state": "Actual approved functional diagram from pinned repo, 2026-11-15"
+      }
+    ]
+  },
+  {
+    "id": "brawl-buddies",
+    "alt": {
+      "id": "Menu utama prototype Brawl Buddies: Chaos Kitchen dari situs berjalan.",
+      "en": "Brawl Buddies: Chaos Kitchen prototype main menu from the running site."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#33202a"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/brawl-buddies.png",
+        "reference": "https://game-chef-pixel.pages.dev/",
+        "state": "Actual public prototype menu, 1280x800, scroll0; no gameplay/authorship claim, 2026-11-15"
+      }
+    ]
+  },
+  {
+    "id": "mini-notepad",
+    "alt": {
+      "id": "Output CLI Mini Notepad C++ setelah dua baris dimasukkan, bukan GUI.",
+      "en": "Actual Mini Notepad C++ CLI output after inserting two lines, not a GUI."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#141414"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/mini-notepad.png",
+        "reference": "https://github.com/MuhammadFaza-DU/mini-notepad-cpp/blob/3fc0890809173c4a1d00a97ff9b95593973dc6a0/src/main.cpp",
+        "state": "G++17 original source, genuine contiguous final buffer excerpt at56px for167px phone frames; full stdout/menu preserved separately. 2026-11-15"
+      }
+    ]
+  },
+  {
+    "id": "czip",
+    "alt": {
+      "id": "Output nyata kompresi dan verifikasi CZIP pada file contoh 600 byte.",
+      "en": "Real CZIP compression and verification output for a 600-byte sample fixture."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#141414"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/czip.png",
+        "reference": "https://github.com/MuhammadFaza-DU/CZIP-simple-compression-txt/tree/3e4144a3bee193c9d1a6be515a4a9f358f797567",
+        "state": "GCC C11 original source; genuine contiguous verification stdout excerpt at56px, full compress/verify/decompress transcript retained; fixture only, not benchmark. 2026-11-15"
+      }
+    ]
+  },
+  {
+    "id": "codecraft",
+    "alt": {
+      "id": "Cuplikan asli instruksi CodeCraft Optimizer untuk agent dan IDE.",
+      "en": "Actual CodeCraft Optimizer instruction excerpt for agents and IDEs."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#ffffff"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/codecraft.png",
+        "reference": "https://github.com/MuhammadFaza-DU/codecraft-optimizer-ide/blob/6e8e21b62d8ec3b218211620299b76af3a9d47ca/SKILL.md",
+        "state": "Actual document title and first sentence, source excerpt presentation at56px forphone; no invented application UI. Full raw document and original GitHub capture retained. 2026-11-15"
+      }
+    ]
+  },
+  {
+    "id": "optimizer-ai-web",
+    "alt": {
+      "id": "Cuplikan asli dokumen Optimizer AI Web untuk instruksi web atau chat.",
+      "en": "Actual Optimizer AI Web document excerpt for web or chat instructions."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#ffffff"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/optimizer-ai-web.png",
+        "reference": "https://github.com/MuhammadFaza-DU/optimizer-ai-web/blob/5dbe2451522417546eaa61e00e0347a90ff035b4/optimizer-ai-web.md",
+        "state": "Actual document title and opening paragraph, source excerpt presentation at56px forphone; no invented application UI. Full raw document and original GitHub capture retained. 2026-11-15"
+      }
+    ]
+  },
+  {
+    "id": "portfolio",
+    "alt": {
+      "id": "Home Portfolio V2 dengan kartu identitas Faza di sebelah teks perkenalan.",
+      "en": "Portfolio V2 Home with Faza’s ID card beside the introduction."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#ffffff"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/portfolio-v2-live.png",
+        "reference": "https://mfazaa.my.id/id/",
+        "state": "Production Home, 1280x800, scroll 0, light theme and rendered Lanyard, 2026-12-04."
+      }
+    ]
+  },
+  {
+    "id": "portfolio-v1",
+    "alt": {
+      "id": "Home Portfolio V1 dengan robot 3D dan perkenalan di atas latar gelap.",
+      "en": "Portfolio V1 Home with a 3D robot and an introduction against a dark background."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#101010"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/portfolio-v1-live.png",
+        "reference": "https://muhammadfaza.vercel.app/",
+        "state": "Vercel archive Home, 1280x800, scroll 0, loaded robot and particle background, 2026-12-04."
+      }
+    ]
+  }
+]

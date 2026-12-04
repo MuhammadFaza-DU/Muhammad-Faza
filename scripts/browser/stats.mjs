@@ -6,7 +6,7 @@ globalThis.checkStats = async page => {
   await page.goto("http://127.0.0.1:4321/en/",{waitUntil:"networkidle"});
   const initial=await page.locator("[data-stats-years]").textContent();
   check("initial/browser-year",initial==="2",initial);
-  check("catalog-count",await page.locator("[data-stats-projects]").textContent()==="11");
+  check("catalog-count",await page.locator("[data-stats-projects]").textContent()==="13");
   check("technology-count",await page.locator("[data-stats-technologies]").textContent()==="18");
   await page.clock.runFor(2200);
   const after=await page.locator("[data-stats-years]").textContent();

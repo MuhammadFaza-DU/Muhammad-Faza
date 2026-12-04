@@ -71,10 +71,11 @@ test("public project records retain honest runtime and version boundaries",()=>{
     assert.match(byId.capify.content[locale].status,/offline/i);
     assert.match(byId["brawl-buddies"].content[locale].status,/prototype/i);
     assert.match(byId.portfolio.content[locale].status,/V2/);
-    assert.ok(byId.portfolio.links.every(link=>link.label[locale].includes("V1")));
+    assert.match(byId["portfolio-v1"].content[locale].status,/V1/);
     assert.ok(projects.every(project=>project.content[locale].contribution===null));
     assert.match(projectDetails["mini-notepad"][locale].implementation,/save\/load/);
     assert.match(projectDetails.mariokan[locale].overview.join(" "),/netlist/);
+    assert.match(byId["esp32-laser-door-alarm"].content[locale].development.join(" "),/meja|bench/i);
     assert.match(byId.czip.content[locale].development.join(" "),/600/);
   }
 });

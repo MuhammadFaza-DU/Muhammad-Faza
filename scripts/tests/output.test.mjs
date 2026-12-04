@@ -7,16 +7,16 @@ import { loadModule } from "./load-module.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 
-test("catalog output contains all eleven traceable cards with reserved image geometry", async () => {
+test("catalog output contains all curated cards with reserved image geometry", async () => {
   const media=JSON.parse(readFileSync(path.join(root,"docs/v2/assets/catalog-media.json"),"utf8"));
   for(const locale of ["id","en"]) {
     const html=readFileSync(path.join(root,`dist/${locale}/project/index.html`),"utf8");
-    assert.equal([...html.matchAll(/data-catalog-card[\s>]/g)].length,11);
+    assert.equal([...html.matchAll(/data-catalog-card[\s>]/g)].length,media.length);
     for(const item of media) {
       assert.ok(html.includes(`/${item.outputs[1].path}`),item.id);
       assert.ok(html.includes(`id="project-${item.id}"`),item.id);
     }
-    assert.equal([...html.matchAll(/width="640" height="400"/g)].length,11);
+    assert.equal([...html.matchAll(/width="640" height="400"/g)].length,media.length);
     assert.ok(!html.includes("data-opening-screen"));
   }
 });

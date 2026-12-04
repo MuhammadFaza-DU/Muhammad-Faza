@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadModule } from "./load-module.mjs";
 
-test("catalog keeps all eleven selected works with bilingual content and honest links", async () => {
+test("catalog keeps the selected works with bilingual content and honest links", async () => {
   const { projects } = await loadModule("data/projects.ts");
-  assert.deepEqual(projects.map(p => p.id), ["tazk", "gamein", "stackcrate", "capify", "mariokan", "brawl-buddies", "mini-notepad", "czip", "codecraft", "optimizer-ai-web", "portfolio"]);
-  assert.equal(new Set(projects.map(p => p.slug)).size, 11);
+  assert.deepEqual(projects.map(p => p.id), ["tazk", "gamein", "stackcrate", "capify", "esp32-laser-door-alarm", "mariokan", "brawl-buddies", "mini-notepad", "czip", "codecraft", "optimizer-ai-web", "portfolio", "portfolio-v1"]);
+  assert.equal(new Set(projects.map(p => p.slug)).size, projects.length);
   for (const project of projects) {
     assert.ok(project.evidence.length > 0);
-    assert.equal(project.firstPublished, null, "Undocumented first-publication dates must remain unknown");
+    if (project.firstPublished) assert.equal(new URL(project.firstPublished.sourceUrl).protocol, "https:");
     for (const locale of ["id", "en"]) {
       for (const field of ["title", "summary", "status", "purpose"]) assert.ok(project.content[locale][field]?.length > 0, `${project.id}.${locale}.${field}`);
       assert.equal(project.content[locale].contribution, null, "Do not infer exclusive contribution from repository ownership");
