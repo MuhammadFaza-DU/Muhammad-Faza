@@ -7,7 +7,7 @@ import test from "node:test";
 test("featured images declare actual derivative dimensions, not invented preview proportions", () => {
   const manifest = JSON.parse(readFileSync(new URL("../../docs/v2/assets/manifest.json",import.meta.url),"utf8"));
   const html = readFileSync(new URL("../../dist/en/index.html",import.meta.url),"utf8");
-  for (const id of ["tazk","gamein","stackcrate","capify","mariokan"]) {
+  for (const id of ["tazk","gamein","stackcrate","esp32-laser-door-alarm","mariokan"]) {
     const output = manifest.find(asset => asset.id === `featured-${id}`).outputs[0];
     const image = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]).find(tag => tag.includes(`src="/${output.path}"`));
     assert.ok(image,`Missing ${id} image`);
@@ -18,9 +18,9 @@ test("featured images declare actual derivative dimensions, not invented preview
 
 test("featured images use traceable captured screens rather than logo compositions",async()=>{
   const media=JSON.parse(readFileSync(new URL("../../docs/v2/assets/featured-media.json",import.meta.url),"utf8"));
-  assert.deepEqual(media.map(item=>item.id),["tazk","gamein","stackcrate","capify","mariokan"]);
+  assert.deepEqual(media.map(item=>item.id),["tazk","gamein","stackcrate","esp32-laser-door-alarm","mariokan"]);
   for(const item of media) {
-    assert.equal(item.kind,item.id==="mariokan"?"architecture":"screenshot");
+    assert.equal(item.kind,["mariokan","esp32-laser-door-alarm"].includes(item.id)?"photo":"screenshot");
     const source=readFileSync(new URL(`../../${item.sourcePath}`,import.meta.url));
     assert.equal(item.sourceSha256,createHash("sha256").update(source).digest("hex"));
     if(item.id==="tazk") {

@@ -21,8 +21,8 @@ globalThis.checkCatalogLayout = async page => {
           sticky:[...document.querySelectorAll("[data-catalog-controls]")].some(el=>["fixed","sticky"].includes(window.getComputedStyle(el).position)),
         };
       });
-      check(`${locale}/${width} cards and native destinations`,state.count===11&&state.native&&state.hrefs.every(href=>href?.startsWith(`/${locale}/project/`)),state);
-      check(`${locale}/${width} thumbnail geometry and layout`,state.images===11&&state.dimensions&&state.overflow<2&&!state.titleClipped&&!state.sticky&&
+      check(`${locale}/${width} cards and native destinations`,state.count===13&&state.native&&state.hrefs.every(href=>href?.startsWith(`/${locale}/project/`)),state);
+      check(`${locale}/${width} thumbnail geometry and layout`,state.images===state.count&&state.dimensions&&state.overflow<2&&!state.titleClipped&&!state.sticky&&
         (width===390?state.columns===2:width>=1440?state.columns===4:width===320?state.columns===1:state.columns>=2&&state.columns<=3),state);
     }
   }

@@ -8,9 +8,10 @@ const parentRequire = createRequire(require.resolve("@typescript-eslint/typescri
 const { minimatch } = parentRequire("minimatch");
 test("TypeScript-ESLint resolves the approved patched matcher without a broad override", () => {
   const packagePath = parentRequire.resolve("minimatch/package.json");
-  assert.equal(JSON.parse(readFileSync(packagePath, "utf8")).version, "11.0.1");
+  assert.equal(JSON.parse(readFileSync(packagePath, "utf8")).version, "11.0.8");
   const root = JSON.parse(readFileSync("package.json", "utf8"));
-  assert.deepEqual(root.overrides, { "@typescript-eslint/typescript-estree": { minimatch: "11.0.1" } });
+  assert.equal(root.overrides.minimatch, undefined);
+  assert.deepEqual(root.overrides["@typescript-eslint/typescript-estree"], { minimatch: "11.0.8" });
 });
 
 test("the parent tool's named minimatch API and dot option preserve project-service glob behavior", () => {

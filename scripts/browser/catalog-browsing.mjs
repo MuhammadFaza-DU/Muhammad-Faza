@@ -19,11 +19,9 @@ globalThis.checkCatalogBrowsing = async page => {
   await page.locator('[data-catalog-category="web"]').click();
   await page.waitForTimeout(300);
   check("query and category intersect",(await visible()).length===0,await visible());
-  const noMatches=await page.locator("[data-catalog-empty-text]").textContent();
   await page.locator("[data-catalog-reset]").click();
   await page.locator('[data-catalog-category="hybrid"]').click();
-  const noCategory=await page.locator("[data-catalog-empty-text]").textContent();
-  check("empty category has a distinct explanation",noCategory!==noMatches,{noCategory,noMatches});
+  check("hybrid category includes the laser alarm",(await visible()).includes("esp32-laser-door-alarm"),await visible());
   await page.locator("[data-catalog-reset]").click();
   await query.fill("a");
   check("live typing preserves input focus",await query.evaluate(el=>el===document.activeElement),null);
@@ -97,7 +95,7 @@ globalThis.checkCatalogBrowsing = async page => {
   const nojs=await browser.newContext({javaScriptEnabled:false});
   const plain=await nojs.newPage();
   await plain.goto("http://127.0.0.1:4321/en/project/?category=tools",{waitUntil:"networkidle"});
-  check("noJS retains all native links without false filters",await plain.locator(".catalog-list article a").count()===11&&!await plain.locator("[data-catalog-controls]").isVisible(),null);
+  check("noJS retains all native links without false filters",await plain.locator(".catalog-list article a").count()===13&&!await plain.locator("[data-catalog-controls]").isVisible(),null);
   await nojs.close();
   check("page errors clear",errors.length===0,errors);
   return {passed:results.every(item=>item.passed),results,errors};

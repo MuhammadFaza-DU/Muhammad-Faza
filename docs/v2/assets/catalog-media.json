@@ -180,23 +180,70 @@
     ]
   },
   {
-    "id": "mariokan",
+    "id": "esp32-laser-door-alarm",
     "alt": {
-      "id": "Diagram arsitektur MarioKan untuk FPGA Basys 3, bukti rancangan bukan hardware selesai.",
-      "en": "MarioKan FPGA Basys 3 architecture diagram, design evidence rather than completed hardware."
+      "id": "ESP32 di samping breadboard dengan fotodioda, buzzer, dan tombol alarm.",
+      "en": "ESP32 beside a breadboard with the photodiode, buzzer, and alarm button."
     },
     "recipe": {
-      "kind": "contain",
-      "background": "#ffffff"
+      "kind": "photo",
+      "background": "#30261e",
+      "crop": {
+        "left": 55,
+        "top": 272,
+        "width": 824,
+        "height": 654
+      }
     },
     "sources": [
       {
-        "path": "assets/masters/catalog/mariokan.png",
-        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/MarioKan/d584d7e876cf2b4025b281f05427e114c2f6abe7/docs/diagram/arsitektur.png",
-        "state": "Actual approved functional diagram from pinned repo, 2026-11-15",
-        "sha256": "5cc47969a51b2a81e5434d4c1c2c123cc7d21c9f7140d2c7e4975c9affae37e2",
-        "width": 3456,
-        "height": 2283
+        "path": "assets/masters/project-screens/esp32-prototipe-meja.jpg",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/esp32-laser-door-alarm/1959aac1a6948d0e27f3730ee278b97663e105f2/docs/assets/prototipe-meja.jpg",
+        "state": "Physical bench prototype",
+        "sha256": "04fd24a1515c0a2b4e7c0fa7e6f8e6e0b64f370ee54945610869c1ecadda0c3a",
+        "width": 900,
+        "height": 1200
+      }
+    ],
+    "outputs": [
+      {
+        "path": "media/catalog/esp32-laser-door-alarm-320.webp",
+        "width": 320,
+        "height": 200,
+        "sha256": "bee820c8437c5b5a1bc29e4430895594fc0e8e169f84ee239b7c08f7b1b61ae5"
+      },
+      {
+        "path": "media/catalog/esp32-laser-door-alarm-640.webp",
+        "width": 640,
+        "height": 400,
+        "sha256": "398f4d4474af7eceae18bf7633a2af92bc66c50a65ca8b4e2d5761ee2a64ec00"
+      },
+      {
+        "path": "media/catalog/esp32-laser-door-alarm-960.webp",
+        "width": 960,
+        "height": 600,
+        "sha256": "bfa8f2853c95ebea477ffc8cc3c891cbd7721d5176b1caf6f86556af87feb12f"
+      }
+    ]
+  },
+  {
+    "id": "mariokan",
+    "alt": {
+      "id": "Mario melewati celah lava di level 3, dengan gunung api di latar monitor VGA.",
+      "en": "Mario crosses a lava gap in level 3 with a volcano in the background on the VGA display."
+    },
+    "recipe": {
+      "kind": "photo",
+      "background": "#231d2a"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/project-screens/mariokan-level-3.jpg",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/MarioKan/0d448a79cbaf731fef1834708d9ff2ce17d8aebe/docs/media/p3/level-3.jpg",
+        "state": "Frame at 06:02 in the team's P3 recording",
+        "sha256": "246b816027636a4a33a114ee5822bcf7892611bc323c73c466cc62913132d153",
+        "width": 624,
+        "height": 351
       }
     ],
     "outputs": [
@@ -204,19 +251,19 @@
         "path": "media/catalog/mariokan-320.webp",
         "width": 320,
         "height": 200,
-        "sha256": "8b06835b55471d4f2205dbae82c92d2797a2027f2bc07129b1fa7172ba9db6ff"
+        "sha256": "087db19594e432daec1141706507e8c0074e464a8f10836c1f4f65ac2d6a206a"
       },
       {
         "path": "media/catalog/mariokan-640.webp",
         "width": 640,
         "height": 400,
-        "sha256": "0dfb803619a5f78a2e66fd647a6c9c0acab8aa217839b9d233b78d3759d2dfc3"
+        "sha256": "ea5c09bc5a65d3a4e44d639bcd4ecd6470413809454c4ad6a5bc05c658a5c87f"
       },
       {
         "path": "media/catalog/mariokan-960.webp",
         "width": 960,
         "height": 600,
-        "sha256": "9ec44e11401417ae9be8192b46ed538b69008a0b57ff576880e3ae5bb75bd4ca"
+        "sha256": "29167745087384e5ae83e94081971a7c9d70a83dd548dfc77329a74fd7b508f0"
       }
     ]
   },
@@ -428,23 +475,19 @@
   {
     "id": "portfolio",
     "alt": {
-      "id": "Home Astro V2 lokal dengan Lanyard siap dan intro Faza, masih dikembangkan.",
-      "en": "Local Astro V2 Home with ready Lanyard and Faza introduction, in development."
+      "id": "Home Portfolio V2 dengan kartu identitas Faza di sebelah teks perkenalan.",
+      "en": "Portfolio V2 Home with Faza’s ID card beside the introduction."
     },
     "recipe": {
-      "kind": "crop",
-      "left": 0,
-      "top": 0,
-      "width": 1280,
-      "height": 680,
+      "kind": "contain",
       "background": "#ffffff"
     },
     "sources": [
       {
-        "path": "assets/masters/catalog/portfolio.png",
-        "reference": "http://127.0.0.1:4321/id/",
-        "state": "Local V2 development screenshot, 1280x800; opening complete and textured hero visible, 2026-11-15. Public V1 is not this version.",
-        "sha256": "657dde565146674861ee4b9aa0c422c0b276fd2a78dc66e606c492ef30cfc7ad",
+        "path": "assets/masters/catalog/portfolio-v2-live.png",
+        "reference": "https://mfazaa.my.id/id/",
+        "state": "Production Home, 1280x800, scroll 0, light theme and rendered Lanyard, 2026-12-04.",
+        "sha256": "9abb116793ee688cdf3066bcd23b5ad17cb3cececcd8c2edadfabcf7436b64fc",
         "width": 1280,
         "height": 800
       }
@@ -454,19 +497,60 @@
         "path": "media/catalog/portfolio-320.webp",
         "width": 320,
         "height": 200,
-        "sha256": "7a5c9ae0e3fc23767306defebdb5b7af9f06c8ec78c29be7c68d74d7739f3816"
+        "sha256": "05e000c0b0021bbe39e3a8647a771f4de846786dcd334a9f2af1303164af607e"
       },
       {
         "path": "media/catalog/portfolio-640.webp",
         "width": 640,
         "height": 400,
-        "sha256": "5e24eaf350d30b1c9ecb103054142a9083844e98b7c41f35e3fe3518ea9c79b8"
+        "sha256": "1210c4010f95ed6e492c01f2e974375278ed93aa3bae8f49ff6d2ffaae332bf3"
       },
       {
         "path": "media/catalog/portfolio-960.webp",
         "width": 960,
         "height": 600,
-        "sha256": "541ed7abe9e3fece2bc39a4f9b60569a6179b0ab2a0561219b673e0edc372851"
+        "sha256": "ff666e24b174c3aab3b8301c483376dd9779ed91c8b9626531fc912c620496f2"
+      }
+    ]
+  },
+  {
+    "id": "portfolio-v1",
+    "alt": {
+      "id": "Home Portfolio V1 dengan robot 3D dan perkenalan di atas latar gelap.",
+      "en": "Portfolio V1 Home with a 3D robot and an introduction against a dark background."
+    },
+    "recipe": {
+      "kind": "contain",
+      "background": "#101010"
+    },
+    "sources": [
+      {
+        "path": "assets/masters/catalog/portfolio-v1-live.png",
+        "reference": "https://muhammadfaza.vercel.app/",
+        "state": "Vercel archive Home, 1280x800, scroll 0, loaded robot and particle background, 2026-12-04.",
+        "sha256": "cd4f166cd74c659001b1d617860cd46a15a1ac72b25b59899e7344939d2a1e86",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "outputs": [
+      {
+        "path": "media/catalog/portfolio-v1-320.webp",
+        "width": 320,
+        "height": 200,
+        "sha256": "ce69ae41eb3a7ba51d18c30ab695699e27c8a2831b08b2f604da016b52d7b15a"
+      },
+      {
+        "path": "media/catalog/portfolio-v1-640.webp",
+        "width": 640,
+        "height": 400,
+        "sha256": "7e9eef10fe61d6918dd729f488f2df82745153209e5ad60dca34c257ed93bf4a"
+      },
+      {
+        "path": "media/catalog/portfolio-v1-960.webp",
+        "width": 960,
+        "height": 600,
+        "sha256": "6758bb87061658398f680d048f37c5e4191b8e9f8c635b4dc4f06df52a1d4a7f"
       }
     ]
   }

@@ -2,14 +2,24 @@ globalThis.checkMobilePreferences = async page => {
   const results=[],errors=[];
   page.on("pageerror",error=>errors.push(error.message));
   const check=(caseId,passed,actual)=>results.push({caseId,passed,actual});
-  for(const locale of ["id","en"])for(const width of [320,390,533,768,1024,1440]) {
+  for(const locale of ["id","en"])for(const width of [320,390,533,639,640,667,768,844,980,1024,1440]) {
     await page.setViewportSize({width,height:900});
     await page.goto(`http://127.0.0.1:4321/${locale}/contact/`,{waitUntil:"networkidle"});
     const options=(await page.locator("[data-language-dropdown] [data-locale]").allTextContents()).map(code=>code.trim());
     check(`${locale}/${width}/short-options`,options.join(",")==="ID,EN",options);
     const trigger=page.locator("[data-preferences-trigger]"),panel=page.locator("[data-preferences-panel]");
-    if(width>=1024) {
+    if(width>=640) {
       check(`${locale}/${width}/inline-desktop`,await panel.isVisible()&&!await trigger.isVisible());
+      const geometry=await page.evaluate(async()=>{
+        await document.fonts.ready;
+        const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+        const brand=rect(".site-header .brand"),menu=rect(".header-nav .gooey-nav"),controls=rect(".preferences");
+        return {centerError:Math.abs(menu.x+menu.width/2-document.documentElement.clientWidth/2),
+          leftGap:menu.left-brand.right,rightGap:controls.left-menu.right,
+          brandWidth:brand.width,controlsWidth:controls.width,sameRow:Math.abs(brand.y-controls.y)<5};
+      });
+      check(`${locale}/${width}/centered-and-balanced`,geometry.centerError<=1&&geometry.leftGap>=4&&geometry.rightGap>=4&&
+        Math.abs(geometry.brandWidth-geometry.controlsWidth)<32&&geometry.sameRow,geometry);
       continue;
     }
     if(!await trigger.count()) {check(`${locale}/${width}/burger-present`,false);continue;}
@@ -46,9 +56,14 @@ globalThis.checkMobilePreferences = async page => {
   check("mobile-locale/route-query-hash",true);
   check("mobile-locale/new-panel-closed",!await page.locator("[data-preferences-panel]").isVisible());
   await page.locator("[data-preferences-trigger]").click();
-  await page.setViewportSize({width:1440,height:900});
+  await page.setViewportSize({width:844,height:390});
   await page.waitForFunction(()=>document.querySelector(".site-header")?.dataset.preferences==="inline");
   check("open-mobile-to-desktop/inline",await page.locator("[data-preferences-panel]").isVisible());
+  await page.evaluate(()=>document.documentElement.style.fontSize="200%");
+  await page.waitForFunction(()=>document.querySelector(".site-header")?.dataset.preferences==="compact");
+  check("landscape/enlarged-text-uses-burger",await page.locator("[data-preferences-trigger]").isVisible());
+  await page.evaluate(()=>document.documentElement.style.removeProperty("font-size"));
+  await page.waitForFunction(()=>document.querySelector(".site-header")?.dataset.preferences==="inline");
   await page.setViewportSize({width:390,height:844});
   await page.waitForFunction(()=>document.querySelector(".site-header")?.dataset.preferences==="compact");
   check("desktop-to-mobile/closes",!await page.locator("[data-preferences-panel]").isVisible());

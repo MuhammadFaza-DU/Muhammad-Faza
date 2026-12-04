@@ -139,6 +139,7 @@ export default function SkillShowcase({locale,tools,technologies}:{locale:Locale
       const header=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fixed-header-height"))||0;
       if(trigger?.isConnected&&!trigger.closest("[inert],[hidden],[aria-hidden='true']")&&box&&box.bottom>header&&box.top<innerHeight&&box.right>0&&box.left<innerWidth){
         trigger.dataset.skillRestoring="true";trigger.focus({preventScroll:true});delete trigger.dataset.skillRestoring;
+        if(trigger.matches(".orbit-tool"))trigger.dataset.orbitFocusReturned="true";
       }
       else listControl.current?.focus({preventScroll:true});
       restoringFocus.current=false;
@@ -190,7 +191,7 @@ export default function SkillShowcase({locale,tools,technologies}:{locale:Locale
             onClick={event=>select(item,event.currentTarget,event.detail>0)} aria-controls="skill-explanation"
             aria-expanded={selected?.id===item.id}>{item.name}</button>)}</div></div>)}
       </div></div>
-      <SkillExplanation selected={selected} locale={locale} trigger={trigger} onClose={close} closeLabel={t.close} pointerMotion={pointerMotion}/>
+      <SkillExplanation key={selectionEpoch.current} selected={selected} locale={locale} trigger={trigger} onClose={close} closeLabel={t.close} pointerMotion={pointerMotion}/>
     </>:<details className="static-skill-list"><summary>{t.all}</summary>
       {[...tools,...technologies].map(item=><div key={item.id}><h3>{item.name}</h3><p>{item.description[locale]}</p></div>)}
     </details>}

@@ -57,7 +57,14 @@ globalThis.checkFeatured = async page => {
   check("200%-text/content-grows",await page.locator(".featured-info").evaluateAll(items=>items.every(el=>el.scrollHeight<=el.clientHeight+1)));
   await page.setViewportSize({width:900,height:400});
   await frames();
-  check("short-landscape/flow",await page.locator(".featured-stack").getAttribute("data-stack")==="flow");
+  check("short-landscape/enlarged-text-flow",await page.locator(".featured-stack").getAttribute("data-stack")==="flow");
+  const enlargedAction = page.locator(".featured-info a").first();
+  await enlargedAction.evaluate(el=>el.scrollIntoView({block:"center"}));
+  await frames();
+  check("short-landscape/enlarged-action-reachable",await enlargedAction.evaluate(el=>{
+    const box=el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
+  }));
   check("short-landscape/all-content-visible",await page.locator(".featured-card").evaluateAll(cards=>cards.every(card=>{
     const box=card.getBoundingClientRect(),info=card.querySelector(".featured-info").getBoundingClientRect();
     return info.top>=box.top-1&&info.bottom<=box.bottom+1;

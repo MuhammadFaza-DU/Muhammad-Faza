@@ -6,30 +6,32 @@ const header = document.querySelector<HTMLElement>(".site-header");
 const nav = header?.querySelector<HTMLElement>(".header-nav");
 const trigger=header?.querySelector<HTMLButtonElement>("[data-preferences-trigger]");
 const panel=header?.querySelector<HTMLElement>("[data-preferences-panel]");
-const desktop=matchMedia("(min-width: 64rem)");
+const inner=header?.querySelector<HTMLElement>(".header-inner");
 const controller=new AbortController();
 const setPreferencesOpen=(open:boolean,restoreFocus=false)=>{
-  if(!panel||!trigger||desktop.matches)return;
+  if(!panel||!trigger||header?.dataset.preferences!=="compact")return;
   panel.hidden=!open;
   trigger.setAttribute("aria-expanded",String(open));
   if(restoreFocus)trigger.focus({preventScroll:true});
 };
 const syncPreferences=()=>{
-  if(!header||!panel||!trigger)return;
+  if(!header||!inner||!panel||!trigger)return;
+  const inline=getComputedStyle(inner).getPropertyValue("--header-preferences").trim()==="inline";
+  const mode=inline?"inline":"compact";
+  if(header.dataset.preferences===mode)return;
   const wasTriggerFocused=document.activeElement===trigger;
   const wasPanelFocused=panel.contains(document.activeElement);
-  header.dataset.preferences=desktop.matches?"inline":"compact";
-  trigger.hidden=desktop.matches;
-  panel.hidden=!desktop.matches;
+  header.dataset.preferences=mode;
+  trigger.hidden=inline;
+  panel.hidden=!inline;
   trigger.setAttribute("aria-expanded","false");
-  if(desktop.matches&&wasTriggerFocused)panel.querySelector<HTMLElement>("[data-language-toggle]")?.focus({preventScroll:true});
-  if(!desktop.matches&&wasPanelFocused)trigger.focus({preventScroll:true});
+  if(inline&&wasTriggerFocused)panel.querySelector<HTMLElement>("[data-language-toggle]")?.focus({preventScroll:true});
+  if(!inline&&wasPanelFocused)trigger.focus({preventScroll:true});
 };
 syncPreferences();
-desktop.addEventListener("change",syncPreferences,{signal:controller.signal});
 trigger?.addEventListener("click",()=>setPreferencesOpen(panel?.hidden??false),{signal:controller.signal});
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"&&!desktop.matches&&panel&&!panel.hidden) {
+  if(event.key==="Escape"&&header?.dataset.preferences==="compact"&&panel&&!panel.hidden) {
     event.preventDefault();setPreferencesOpen(false,true);
   }
 },{signal:controller.signal});
@@ -45,6 +47,7 @@ let alive = true;
 function measure() {
   scheduled = false;
   if (!alive || !header || !nav) return;
+  syncPreferences();
   const previous = header.dataset.mode;
   const navScroll = nav.scrollTop;
   header.dataset.mode = "normal";
@@ -70,6 +73,7 @@ function schedule() {
 const observer = new ResizeObserver(schedule);
 if (header && nav) {
   observer.observe(header);
+  if(inner)observer.observe(inner);
   window.addEventListener("resize", schedule);
   window.visualViewport?.addEventListener("resize", schedule);
   document.fonts.ready.then(schedule);

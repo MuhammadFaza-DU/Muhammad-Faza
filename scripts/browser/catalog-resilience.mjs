@@ -52,7 +52,7 @@ globalThis.checkCatalogResilience = async page => {
       overflowing:[...el.querySelectorAll("h2")].filter(h=>h.scrollWidth>h.clientWidth+1).map(h=>h.textContent),
       outline:[...el.querySelectorAll("a")].every(a=>a.getAttribute("aria-labelledby")&&a.href),
     }));
-    check(`${locale}/${theme}/${width} actual media decoded and titles intact`,state.count===11&&!state.overflowing.length&&state.outline,state);
+    check(`${locale}/${theme}/${width} actual media decoded and titles intact`,state.count===13&&!state.overflowing.length&&state.outline,state);
     await page.screenshot({path:`.superpowers/sdd/2026-11-15-project-catalog/catalog-${locale}-${theme}-${width}.png`,fullPage:true});
   }
   check("resilience page errors clear",errors.length===0,errors);

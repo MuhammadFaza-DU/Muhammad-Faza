@@ -18,8 +18,8 @@ test("all curated cards resolve to traceable decoded responsive evidence, not mi
   assert.ok(await access(url).then(() => true, () => false), "Catalog media has not been prepared");
   const media = JSON.parse(await readFile(url, "utf8"));
   const { projects } = await loadModule("data/projects.ts");
-  assert.equal(media.length, 11);
-  assert.equal(new Set(media.map(item => item.id)).size, 11);
+  assert.equal(media.length, projects.length);
+  assert.equal(new Set(media.map(item => item.id)).size, projects.length);
   for (const project of projects) {
     const item = media.find(item => item.id === project.thumbnailId);
     assert.ok(item, project.id);

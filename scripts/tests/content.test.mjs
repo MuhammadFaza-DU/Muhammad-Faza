@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadModule } from "./load-module.mjs";
 
-test("catalog keeps all eleven selected works with bilingual content and honest links", async () => {
+test("catalog keeps the selected works with bilingual content and honest links", async () => {
   const { projects } = await loadModule("data/projects.ts");
-  assert.deepEqual(projects.map(p => p.id), ["tazk", "gamein", "stackcrate", "capify", "mariokan", "brawl-buddies", "mini-notepad", "czip", "codecraft", "optimizer-ai-web", "portfolio"]);
-  assert.equal(new Set(projects.map(p => p.slug)).size, 11);
+  assert.deepEqual(projects.map(p => p.id), ["tazk", "gamein", "stackcrate", "capify", "esp32-laser-door-alarm", "mariokan", "brawl-buddies", "mini-notepad", "czip", "codecraft", "optimizer-ai-web", "portfolio", "portfolio-v1"]);
+  assert.equal(new Set(projects.map(p => p.slug)).size, projects.length);
   for (const project of projects) {
     assert.ok(project.evidence.length > 0);
-    assert.equal(project.firstPublished, null, "Undocumented first-publication dates must remain unknown");
+    if (project.firstPublished) assert.equal(new URL(project.firstPublished.sourceUrl).protocol, "https:");
     for (const locale of ["id", "en"]) {
       for (const field of ["title", "summary", "status", "purpose"]) assert.ok(project.content[locale][field]?.length > 0, `${project.id}.${locale}.${field}`);
       assert.equal(project.content[locale].contribution, null, "Do not infer exclusive contribution from repository ownership");
@@ -18,12 +18,11 @@ test("catalog keeps all eleven selected works with bilingual content and honest 
   assert.equal(projects.find(p => p.id === "capify").links.some(l => l.kind === "source"), false);
 });
 
-test("skills contain seven tools and eighteen technologies with explanations in both languages", async () => {
+test("skills include the embedded tools and VHDL with explanations in both languages", async () => {
   const { tools, technologies } = await loadModule("data/skills.ts");
-  assert.equal(tools.length, 7);
-  assert.equal(technologies.length, 18);
-  assert.deepEqual(tools.map(s => s.name), ["Arduino", "VS Code", "MATLAB", "MySQL", "OpenCode", "Supabase", "Figma"]);
-  assert.equal(new Set([...tools, ...technologies].map(s => s.id)).size, 25);
+  assert.deepEqual(tools.map(s => s.name), ["Arduino", "VS Code", "MATLAB", "MySQL", "OpenCode", "Supabase", "Figma", "Microchip Studio", "Vivado"]);
+  assert.ok(technologies.some(skill=>skill.name==="VHDL"));
+  assert.equal(new Set([...tools, ...technologies].map(s => s.id)).size, tools.length+technologies.length);
   for (const skill of [...tools, ...technologies]) {
     assert.ok(skill.description.id && skill.description.en);
     assert.equal(skill.group, tools.includes(skill) ? "tool" : "technology");

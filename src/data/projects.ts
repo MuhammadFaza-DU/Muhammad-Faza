@@ -6,6 +6,10 @@ interface Entry {
   summary: [string, string]; status: [string, string];
   detail: [string, string]; development: [string, string];
   runtimeEvidence?: ProjectRecord["evidence"];
+  evidenceRef?: string;
+  englishTitle?: string;
+  sourceRef?: string;
+  firstPublished?: NonNullable<ProjectRecord["firstPublished"]>;
 }
 
 const entries: Entry[] = [
@@ -20,6 +24,7 @@ const entries: Entry[] = [
   {
     id: "gamein", title: "GameIn", category: "web", tags: ["Astro", "TypeScript", "Tailwind CSS"],
     repo: "gamein", live: { kind: "demo", url: "https://gamein-8cq.pages.dev" },
+    firstPublished: { date: "2026-10-20", sourceUrl: "https://efb9405c.gamein-8cq.pages.dev" },
     summary: ["Katalog game dengan mini-game original dan artikel dalam situs statis.", "A static game catalog with original mini-games and articles."],
     status: ["Situs publik", "Public site"],
     detail: ["GameIn menyusun katalog game, artikel, dan mini-game dalam satu situs berbasis Astro.", "GameIn brings a game catalog, articles, and mini-games together in an Astro-based site."],
@@ -28,6 +33,7 @@ const entries: Entry[] = [
   {
     id: "stackcrate", title: "StackCrate", category: "web", tags: ["Next.js", "TypeScript", "Supabase", "Cloudflare R2"],
     repo: "StackCrate", live: { kind: "demo", url: "https://stack-crate.vercel.app" },
+    firstPublished: { date: "2026-08-10", sourceUrl: "https://api.github.com/repos/MuhammadFaza-DU/StackCrate/deployments/5824684348/statuses" },
     summary: ["Katalog aset editing video dengan penjelajahan publik dan fitur berbasis akun.", "A video-editing asset catalog with public browsing and account-based features."],
     status: ["Situs publik", "Public site"],
     detail: ["StackCrate menyusun aset editing video dalam katalog publik. Unduhan, favorit, dan pengelolaan aset merupakan fitur berbasis akun menurut dokumentasi project.", "StackCrate organizes video-editing assets in a public catalog. Its documentation describes downloads, favorites, and asset management as account-based features."],
@@ -36,22 +42,33 @@ const entries: Entry[] = [
   {
     id: "capify", title: "Capify", category: "web", tags: [],
     live: { kind: "demo", url: "https://capify-v1-demo.vercel.app/" },
+    firstPublished: { date: "2026-07-07", sourceUrl: "https://capify-v1-demo-afrqqk6l4-mfdu.vercel.app" },
     summary: ["Demo web untuk menyiapkan subtitle video dan mengatur gaya teks.", "A web demo for preparing video subtitles and styling text."],
     status: ["Demo; backend offline", "Demo; backend offline"],
     detail: ["Capify menyediakan demo antarmuka untuk menyiapkan subtitle dan gaya teks video. Repo source publiknya belum teridentifikasi.", "Capify provides a demo interface for preparing video subtitles and text styles. A public source repository has not been identified."],
     development: ["Studio melaporkan backend offline saat diperiksa. Proses unggah dan ekspor video belum terverifikasi. Framework dan arsitektur backend belum dapat dipastikan dari sumber yang tersedia.", "The studio reported an offline backend when inspected. Video upload and export remain unverified. The available sources do not establish its framework or backend architecture."],
   },
   {
-    id: "mariokan", title: "MarioKan", category: "hardware", tags: ["Architecture", "Hardware"],
+    id: "esp32-laser-door-alarm", title: "Alarm Pintu ESP32", englishTitle: "ESP32 Laser Door Alarm", category: "hybrid", tags: ["ESP32", "Arduino", "KiCad", "Wokwi"],
+    repo: "esp32-laser-door-alarm", evidenceRef: "1959aac1a6948d0e27f3730ee278b97663e105f2",
+    summary: ["Saat berkas laser terhalang, buzzer berbunyi sampai tombol ditekan.", "Breaking the laser beam sounds a buzzer that stays on until the button is pressed."],
+    status: ["Prototipe teruji di meja", "Bench-tested prototype"],
+    detail: ["ESP32 membaca fotodioda untuk mendeteksi putusnya berkas laser.", "An ESP32 monitors a photodiode to detect an interrupted laser beam."],
+    development: ["Catatan pengujian mencakup rangkaian di meja. Pemasangan di pintu belum diuji.", "The test notes cover the bench circuit. A doorway installation has not been tested."],
+  },
+  {
+    id: "mariokan", title: "MarioKan", category: "hardware", tags: ["VHDL", "Basys 3", "Vivado"],
     repo: "MarioKan",
-    summary: ["Eksplorasi arsitektur hardware dengan diagram dan probe mandiri.", "A hardware architecture exploration with diagrams and standalone probes."],
-    status: ["Arsitektur & probe", "Architecture & probes"],
-    detail: ["Materi MarioKan saat ini berfokus pada rancangan arsitektur dan probe mandiri, bukan demonstrasi game-on-board yang sudah selesai.", "MarioKan currently focuses on architecture design and standalone probes, not a completed game-on-board demonstration."],
-    development: ["Diagram yang tersedia menjelaskan rancangan arsitektur. Hasil hardware, netlist tersintesis, dan gameplay belum ditunjukkan oleh materi tersebut.", "The available diagram documents the architecture design. It does not demonstrate finished hardware, a synthesized netlist, or gameplay."],
+    evidenceRef: "0d448a79cbaf731fef1834708d9ff2ce17d8aebe",
+    summary: ["Platformer tiga level yang dimainkan dengan lima tombol Basys 3 dan ditampilkan lewat VGA.", "A three-level platformer played with five buttons on a Basys 3 board and displayed over VGA."],
+    status: ["Demo di Basys 3", "Basys 3 hardware demo"],
+    detail: ["FPGA menjalankan logika permainan dan menggambar tiap piksel langsung ke monitor.", "The FPGA runs the game logic and draws each pixel directly to the monitor."],
+    development: ["Rekaman tim memperlihatkan ketiga level dan akhir permainan di monitor fisik. Sebagian skenario uji pada board masih terbuka.", "The team's recording shows all three levels and the ending on a physical monitor. Some board test scenarios remain open."],
   },
   {
     id: "brawl-buddies", title: "Brawl Buddies: Chaos Kitchen", category: "web", tags: ["React", "TypeScript", "Phaser", "Vite"],
     repo: "game-chef-pixel", live: { kind: "demo", url: "https://game-chef-pixel.pages.dev/" },
+    firstPublished: { date: "2026-06-27", sourceUrl: "https://8319eec2.game-chef-pixel.pages.dev" },
     summary: ["Prototype game browser dengan scaffold gameplay dan rencana pengembangan.", "A browser-game prototype with a gameplay scaffold and development plans."],
     status: ["Prototype", "Prototype"],
     detail: ["README menjelaskan Brawl Buddies sebagai prototype/scaffold game browser. Manifest frontend memuat React, Phaser, dan Vite.", "The README describes Brawl Buddies as a browser-game prototype/scaffold. Its frontend manifest includes React, Phaser, and Vite."],
@@ -91,31 +108,42 @@ const entries: Entry[] = [
     development: ["Efektivitas instruksi belum diukur melalui benchmark untuk portfolio ini. Materi arsip repo belum dibongkar atau dijalankan.", "The instructions' effectiveness has not been benchmarked for this portfolio. Archived repository material has not been unpacked or executed."],
   },
   {
-    id: "portfolio", title: "Muhammad Faza Portfolio", category: "web", tags: ["Astro", "React", "TypeScript", "Three.js"],
-    repo: "Muhammad-Faza", live: { kind: "demo", url: "https://muhammadfaza.vercel.app" },
-    summary: ["Portfolio V2 dengan karya, interaksi 3D, dan konten Indonesia/English, dibangun dengan Astro.", "An Astro-based V2 portfolio with projects, 3D interactions, and Indonesian/English content."],
-    status: ["V2 sedang dikembangkan", "V2 in development"],
-    detail: ["Bukti publik project ini merujuk pada implementasi Next.js V1. Astro V2 sedang dibangun secara lokal dan tidak disamakan dengan versi publik.", "Public evidence for this project refers to the Next.js V1 implementation. Astro V2 is being built locally and is not presented as the public version."],
-    development: ["Source dan aset V1 disimpan terpisah sebagai arsip read-only. Halaman portfolio tidak mengekspos folder arsip tersebut.", "V1 source and assets are retained in a separate read-only archive. The portfolio does not expose that archive."],
+    id: "portfolio", title: "Muhammad Faza Portfolio V2", category: "web", tags: ["Astro", "React", "TypeScript", "Three.js"],
+    repo: "Muhammad-Faza", sourceRef: "37756bbf8d731ec5697b75f3068a0590b58b0408", live: { kind: "demo", url: "https://mfazaa.my.id/" },
+    firstPublished: { date: "2026-11-25", sourceUrl: "https://13a95a26.mfazaa-portfolio.pages.dev" },
+    summary: ["Portfolio dua bahasa dengan katalog karya yang bisa dicari, kartu identitas 3D, dan komentar per project.", "A bilingual portfolio with a searchable project catalog, a 3D ID card, and comments on each project."],
+    status: ["V2 aktif", "V2 live"],
+    detail: ["Saya membangun ulang portfolio dengan Astro agar setiap karya punya halaman penjelasan dalam bahasa Indonesia dan Inggris.", "I rebuilt the portfolio with Astro to give each project a dedicated page in Indonesian and English."],
+    development: ["Situs aktif tersedia di mfazaa.my.id. Tautan kode membuka salah satu revisi publik V2, sedangkan situs menerima pembaruan setelah revisi itu.", "The live site runs at mfazaa.my.id. The source link opens a public V2 revision; the site has received updates since that revision."],
+  },
+  {
+    id: "portfolio-v1", title: "Muhammad Faza Portfolio V1", category: "web", tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    repo: "Muhammad-Faza", sourceRef: "5de4f2efa50a8ec65d4c87be1c65f76b6614b09e", live: { kind: "demo", url: "https://muhammadfaza.vercel.app/" },
+    firstPublished: { date: "2026-06-17", sourceUrl: "https://api.github.com/repos/MuhammadFaza-DU/Muhammad-Faza/deployments/5087842611/statuses" },
+    summary: ["Versi pertama portfolio saya. Robot 3D membuka halaman perkenalan, dengan navigasi menuju project, skill, dan kontak.", "The first version of my portfolio. A 3D robot introduces the Home page, with links to projects, skills, and contact details."],
+    status: ["Arsip V1", "V1 archive"],
+    detail: ["Saya mempertahankan versi pertama di Vercel agar rancangan awalnya masih bisa dijelajahi.", "I keep the first version on Vercel so visitors can still explore the original design."],
+    development: ["Demo membuka arsip Vercel. Tautan kode dikunci ke revisi Next.js sebelum repo beralih ke Astro.", "The demo opens the Vercel archive. The source link points to the Next.js revision before the repository switched to Astro."],
   },
 ];
 
 export const projects: ProjectRecord[] = entries.map((entry) => {
   const source = entry.repo ? `https://github.com/MuhammadFaza-DU/${entry.repo}` : entry.live!.url;
+  const sourceUrl = entry.sourceRef ? `${source}/tree/${entry.sourceRef}` : source;
   const content = (index: 0 | 1) => ({
-    title: entry.title, summary: entry.summary[index], status: entry.status[index],
+    title: index === 1 && entry.englishTitle ? entry.englishTitle : entry.title, summary: entry.summary[index], status: entry.status[index],
     purpose: entry.detail[index], contribution: null,
     workingEvidence: [], development: [entry.development[index]],
   });
   return {
     id: entry.id, slug: entry.slug ?? entry.id, category: entry.category,
-    tags: entry.tags, thumbnailId: entry.id, firstPublished: null,
+    tags: entry.tags, thumbnailId: entry.id, firstPublished: entry.firstPublished ?? null,
     links: [
-      ...(entry.live ? [{ kind: entry.live.kind, url: entry.live.url, ...(entry.id === "portfolio" ? { label: { id: "Demo publik V1", en: "Public V1 demo" } } : {}) }] : []),
-      ...(entry.repo ? [{ kind: "source" as const, url: source, ...(entry.id === "portfolio" ? { label: { id: "Source publik V1", en: "Public V1 source" } } : {}) }] : []),
+      ...(entry.live ? [{ kind: entry.live.kind, url: entry.live.url }] : []),
+      ...(entry.repo ? [{ kind: "source" as const, url: sourceUrl }] : []),
     ],
     evidence: [...(entry.runtimeEvidence??[]),{
-      sourceUrl: source, checkedAt: "2026-11-14", kind: "source-inspected",
+      sourceUrl: entry.evidenceRef ? `${source}/tree/${entry.evidenceRef}` : sourceUrl, checkedAt: entry.sourceRef ? "2026-12-04" : entry.evidenceRef ? "2026-11-30" : "2026-11-14", kind: "source-inspected",
       scope: entry.repo ? "README/manifests/source inspected; not a complete runtime test." : "Public demo page/icon availability only; no repository or backend verification.",
     }],
     content: { id: content(0), en: content(1) },

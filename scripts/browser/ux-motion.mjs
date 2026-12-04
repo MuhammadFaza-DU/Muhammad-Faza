@@ -76,7 +76,7 @@ globalThis.checkUXMotion = async page => {
   await page.locator('.intro-actions a[href="/en/project/"]').focus();
   await page.keyboard.press("Enter");
   await page.waitForURL("**/en/project/");
-  check("keyboard CTA works during reduced mode",await page.locator("[data-catalog-card]").count()===11);
+  check("keyboard CTA works during reduced mode",await page.locator("[data-catalog-card]").count()===13);
   check("no animation overlay intercepts interaction",await page.locator(".motion-bridge").evaluateAll(els=>els.every(el=>window.getComputedStyle(el).pointerEvents==="none")));
   check("console clean",errors.length===0&&warnings.length===0,{errors,warnings});
   return {passed:results.every(result=>result.passed),results,errors,warnings};

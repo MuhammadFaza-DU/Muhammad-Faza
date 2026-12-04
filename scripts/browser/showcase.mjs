@@ -16,6 +16,7 @@ globalThis.checkShowcase = async page => {
   let a=await sample();await frames();let b=await sample();
   check("baseline/both-move",a.tool!==b.tool&&a.tech!==b.tech);
   await page.locator('.orbit-tool[data-depth="front"]').first().hover({force:true});
+  await page.waitForFunction(()=>document.querySelector(".skill-showcase").dataset.toolPaused==="true");
   a=await sample();await frames();b=await sample();
   check("hover-tool/only-tool-paused",a.tool===b.tool&&a.tech!==b.tech,{a,b});
   await leave();
@@ -29,7 +30,7 @@ globalThis.checkShowcase = async page => {
   check("chooser/both-move",a.tech!==b.tech&&a.tool!==b.tool);
   check("chooser/enhanced-not-inert",await page.locator(".tool-orbit[inert],.skill-loop[inert]").count()===0);
   const chooser=page.locator(".all-skill-buttons button");
-  check("chooser/25items",await chooser.count()===25,await chooser.count());
+  check("chooser/28items",await chooser.count()===28,await chooser.count());
   for(let index=0;index<await chooser.count();index++) {
     const item=chooser.nth(index),name=await item.innerText(),group=await item.getAttribute("data-skill-group");
     await item.click();
@@ -83,6 +84,20 @@ globalThis.checkShowcase = async page => {
   await page.evaluate(()=>{delete document.hidden;document.dispatchEvent(new window.Event("visibilitychange"));});
   await frames();a=await sample();await frames();b=await sample();
   check("synthetic-visible/both-resume",a.tool!==b.tool&&a.tech!==b.tech);
+  const orbitButton=page.locator(".orbit-tool").first();
+  await orbitButton.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#skill-explanation[open]");
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(()=>document.activeElement?.matches(".orbit-tool") &&
+    document.querySelector(".skill-showcase").dataset.toolPaused==="false");
+  // Chromium replays focusin with no related target when restoring a tab.
+  await orbitButton.evaluate(el=>el.dispatchEvent(new window.FocusEvent("focusin",{bubbles:true})));
+  await frames();a=await sample();await frames();b=await sample();
+  check("tab-return/restored-badge-keeps-moving",a.tool!==b.tool,{a,b});
+  await page.keyboard.press("Tab");
+  check("tab-return/deliberate-keyboard-focus-pauses",await page.locator(".skill-showcase").getAttribute("data-tool-paused")==="true");
+  await leave();
   for(const width of [320,390,768,1440]) {
     await page.setViewportSize({width,height:1000});await frames();
     check(`${width}/no-overflow`,await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));

@@ -9,10 +9,14 @@ const t = copy[locale];
   <nav class="footer-socials" aria-label={t.contact.profiles}>
     {["instagram","email","github","linkedin","youtube","tiktok"].map(id => {
       const channel=contactChannels.find(item=>item.id===id)!;
-      return <a href={channel.url} aria-label={channel.label}
+      return <>
+        {id === "email" && <Fragment set:html="<!--email_off-->" />}
+        <a href={channel.url} aria-label={channel.label}
         target={id==="email"?undefined:"_blank"} rel={id==="email"?undefined:"noreferrer"}>
         <img src={channel.icon} alt="" width="20" height="20" loading="lazy" />
-      </a>;
+        </a>
+        {id === "email" && <Fragment set:html="<!--/email_off-->" />}
+      </>;
     })}
   </nav>
   <small>© {new Date().getFullYear()} Muhammad Faza</small>

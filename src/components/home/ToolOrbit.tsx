@@ -15,9 +15,17 @@ export default function ToolOrbit({ tools, selected, panelOpen, onSelect, onPaus
         aria-controls="skill-explanation" onClick={event => onSelect(tool,event.currentTarget,event.detail>0)}
         onPointerEnter={event => { if (event.pointerType === "mouse") onPause("hover", true); }}
         onPointerLeave={() => onPause("hover", false)}
-        onFocus={() => onPause("focus", true)} onBlur={() => onPause("focus", false)}>
+        onFocus={event=>{
+          // Returning to the tab can replay the focus we restored after closing a panel.
+          if(!event.relatedTarget && event.currentTarget.dataset.orbitFocusReturned)return;
+          delete event.currentTarget.dataset.orbitFocusReturned;
+          onPause("focus", true);
+        }} onBlur={event=>{
+          if(event.relatedTarget)delete event.currentTarget.dataset.orbitFocusReturned;
+          onPause("focus", false);
+        }}>
         <span className="orbit-tool__face">
-          <img src={`/media/tools/${tool.id}.svg`} width={64} height={64} alt="" draggable={false} />
+          <img src={`/media/tools/${tool.assetId}`} width={64} height={64} alt="" draggable={false} />
         </span>
       </button>;
     })}

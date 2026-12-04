@@ -36,10 +36,11 @@ for (const entry of entries) {
     image = sharp({ create: { width: 960, height: 600, channels: 3, background: recipe.background } }).composite(layers);
   } else {
     const source = sources[0];
-    if (source.width < 960 || source.height < 600) throw new Error(`Undersized source: ${source.path}`);
+    if (recipe.kind !== "photo" && (source.width < 960 || source.height < 600)) throw new Error(`Undersized source: ${source.path}`);
     image = sharp(safePath(source.path, "assets/masters/"));
     if (recipe.kind === "crop") image = image.extract({ left: recipe.left, top: recipe.top, width: recipe.width, height: recipe.height });
-    image = image.resize(960, 600, { fit: "contain", background: recipe.background, withoutEnlargement: true });
+    if (recipe.crop) image = image.extract(recipe.crop);
+    image = image.resize(960, 600, { fit: "contain", background: recipe.background, withoutEnlargement: recipe.kind !== "photo" });
   }
   const prepared = await image.png().toBuffer();
   const outputs = [];

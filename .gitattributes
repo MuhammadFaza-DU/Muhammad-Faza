@@ -1,1 +1,4 @@
 graphify-out/graph.json merge=graphify
+* text=auto eol=lf
+assets/masters/social-icons/*.svg text eol=crlf
+public/media/social/*.svg text eol=crlf

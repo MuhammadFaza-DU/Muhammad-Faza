@@ -163,7 +163,7 @@ async function remoteArt() {
 
 async function featuredArt(selected) {
   const featured=selected?JSON.parse(await readFile(path.join(root,"docs/v2/assets/featured-media.json"),"utf8"))
-    .filter(item=>!selected.includes(item.id)):[];
+    .filter(item=>featuredProjectIds.includes(item.id)&&!selected.includes(item.id)):[];
   const sources=[
     {id:"tazk",file:"tazk-home.webp",url:"https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/home.webp",
       ref:"Repository app screenshot pinned to f7d2997; not recaptured on a local device",background:"#f4f2e8",fit:"contain"},
@@ -171,12 +171,12 @@ async function featuredArt(selected) {
       ref:"Live public catalog captured 2026-11-15, desktop 1600x900 and independently rendered narrow 600x1100; no UI fabrication",background:"#0b120d",fit:"cover"},
     {id:"stackcrate",file:"stackcrate-catalog-wide.png",url:"https://stack-crate.vercel.app/",
       ref:"Live public asset grid captured 2026-11-15, desktop 1600x900 and independently rendered narrow 600x1100; public browsing only",background:"#211b16",fit:"cover"},
-    {id:"capify",file:"capify-featured-wide.png",tallFile:"capify-featured-tall.png",url:"https://capify-v1-demo.vercel.app/",
-      ref:"Genuine public interface captured 2026-11-16 at 1600x900 and independently at 600x1100; demo frontend only",background:"#09090b",fit:"cover",homeOnly:true},
-    {id:"mariokan",sourcePath:"assets/masters/catalog/mariokan.png",
-      url:"https://github.com/MuhammadFaza-DU/MarioKan/tree/d584d7e876cf2b4025b281f05427e114c2f6abe7",
-      ref:"Original repository architecture diagram; full diagram wide and central controller/player/collision excerpt tall; design, not finished hardware",
-      background:"#ffffff",fit:"contain",kind:"architecture",homeOnly:true},
+    {id:"esp32-laser-door-alarm", file:"esp32-prototipe-meja.jpg",
+      url:"https://raw.githubusercontent.com/MuhammadFaza-DU/esp32-laser-door-alarm/1959aac1a6948d0e27f3730ee278b97663e105f2/docs/assets/prototipe-meja.jpg",
+      ref:"Photograph of the bench prototype",background:"#30261e",fit:"contain",kind:"photo",homeOnly:true},
+    {id:"mariokan",file:"mariokan-level-3.jpg",
+      url:"https://raw.githubusercontent.com/MuhammadFaza-DU/MarioKan/0d448a79cbaf731fef1834708d9ff2ce17d8aebe/docs/media/p3/level-3.jpg",
+      ref:"Level 3 at 06:02 in the P3 recording; narrow layout also shows the team’s board setup",background:"#231d2a",fit:"contain",kind:"photo",homeOnly:true},
   ];
   for(const source of sources) {
     if(selected&&!selected.includes(source.id))continue;
@@ -190,7 +190,7 @@ async function featuredArt(selected) {
     })):undefined;
     const outputs=[];
     for(const variant of ["wide","tall"]) {
-      const capturePath=source.kind==="architecture"||variant==="wide"||id==="tazk"?sourcePath:
+      const capturePath=source.kind==="photo"||variant==="wide"||id==="tazk"?sourcePath:
         `assets/masters/project-screens/${source.tallFile??`${id}-catalog-tall.png`}`;
       let capture=await readFile(path.join(root,capturePath));
       let screenFrames;
@@ -206,24 +206,28 @@ async function featuredArt(selected) {
         capture=await sharp({create:{width:1600,height:900,channels:3,background}})
           .composite(columns).png().toBuffer();
       }
-      let excerpt;
-      if(source.kind==="architecture"){
-        if(variant==="tall"){
-          excerpt={left:1100,top:440,width:1400,height:1450};
-          capture=await sharp(capture).extract(excerpt).toBuffer();
-        }
-        capture=await sharp(capture).resize(variant==="wide"?1600:600,variant==="wide"?900:1100,
-          {fit:"contain",background,withoutEnlargement:true,...(variant==="tall"?{position:"north"}:{})}).png().toBuffer();
+      let secondarySource;
+      if(id==="esp32-laser-door-alarm" && variant==="wide"){
+        capture=await sharp(capture).extract({left:0,top:238,width:900,height:700})
+          .resize(1200,675,{fit:"contain",background}).png().toBuffer();
+      } else if(id==="mariokan" && variant==="tall"){
+        const setupPath="assets/masters/project-screens/mariokan-basys3.jpg";
+        const setup=await readFile(path.join(root,setupPath));
+        secondarySource={path:setupPath,url:source.url.replace("level-3.jpg","basys3-setup.jpg"),sha256:sha(setup)};
+        const gameplay=await sharp(capture).resize({width:600}).png().toBuffer();
+        const board=await sharp(setup).resize(600,750,{fit:"cover"}).png().toBuffer();
+        capture=await sharp({create:{width:600,height:1100,channels:3,background}})
+          .composite([{input:gameplay,top:0,left:0},{input:board,top:350,left:0}]).png().toBuffer();
       }
       const prepared=await imageOutput(`media/projects/${id}/featured-catalog-${variant}.webp`,capture,variant==="wide"?1600:900);
       outputs.push({...prepared,sourcePath:capturePath,sourceSha256:sha(await readFile(path.join(root,capturePath))),
-        ...(excerpt?{excerpt}:{}),
+        ...(secondarySource?{secondarySource}:{}),
         ...(screenFrames?{sourcePaths:screens.map(screen=>screen.path),screenFrames,composition:"Three complete actual screens, aspect ratios preserved; mobile uses the Home screen"}:{})});
     }
     record(`featured-${id}`,bytes,{sourcePath,sourceUrl:source.url,sourceRef:source.ref},source.kind??"screenshot",
-      source.kind==="architecture"?"Original project architecture documentation, not hardware or gameplay evidence.":
+      source.kind==="photo"?"Photograph from the cited project documentation. Original artwork and trademarks retained.":
         "Actual project UI; underlying product artwork and trademarks retained.",outputs,{caption:source.ref,fit,sources:screens});
-    featured.push({id,view:source.kind==="architecture"?"architecture":"catalog",sourcePath,sourceUrl:source.url,sourceRef:source.ref,sourceSha256:sha(bytes),kind:source.kind??"screenshot",fit,background,sources:screens,outputs,
+    featured.push({id,view:source.kind==="photo"?"documentation":"catalog",sourcePath,sourceUrl:source.url,sourceRef:source.ref,sourceSha256:sha(bytes),kind:source.kind??"screenshot",fit,background,sources:screens,outputs,
       ...(source.homeOnly?{homeOnly:true}:{})});
   }
   featured.sort((a,b)=>featuredProjectIds.indexOf(a.id)-featuredProjectIds.indexOf(b.id));

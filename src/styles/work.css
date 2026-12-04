@@ -22,9 +22,9 @@
 .media-failure { position: absolute; top: 1.5rem; inset-inline: 1.5rem; text-align: center; color: #fff; background: #101010; padding: 1rem; border-radius: 8px; }
 .media-failure[hidden] { display: none; }
 .stack-shade { position: absolute; inset: 0; background: #000; opacity: var(--stack-dim,0); pointer-events: none; border-radius: inherit; }
-.featured-stack[data-stack="active"] { display: block; }
-[data-stack="active"] > .stack-spacer { display: block; }
-[data-stack="active"] > .stack-slot { position: sticky; top: calc(var(--stack-pin) + var(--stack-index) * var(--stack-offset)); z-index: var(--stack-order); }
+.featured-stack:is([data-stack="active"],[data-stack="constrained"]) { display: block; }
+.featured-stack:is([data-stack="active"],[data-stack="constrained"]) > .stack-spacer { display: block; }
+.featured-stack:is([data-stack="active"],[data-stack="constrained"]) > .stack-slot { position: sticky; top: var(--slot-pin); z-index: var(--stack-order); }
 .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
 .contact-actions [hidden] { display: none; }
 .contact-section .copy-status { min-height: 1.6em; font-size: .875rem; margin-top: .75rem; }

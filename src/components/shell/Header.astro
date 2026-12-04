@@ -54,6 +54,13 @@ const path = page === "home" ? "" : page === "contact" ? "contact/" : page === "
           </span>
           <span class="theme-text" data-theme-state>{t.preferences.light}</span>
         </button>
+        <script is:inline>
+          if (document.documentElement.dataset.theme === "dark") {
+            const toggle = document.querySelector("[data-theme-toggle]");
+            toggle.setAttribute("aria-pressed", "true");
+            toggle.querySelector("[data-theme-state]").textContent = toggle.dataset.dark;
+          }
+        </script>
       </div>
   </div>
 </header>

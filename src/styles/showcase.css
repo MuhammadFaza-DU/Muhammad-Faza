@@ -41,7 +41,9 @@
 .all-skill-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
 .skill-explanation { position: fixed; inset: auto; width: min(23rem,calc(100vw - 16px)); margin: 0; padding: 1.5rem; padding-right: 3.5rem; background: var(--surface); color: var(--text); border: 0; border-radius: 14px; max-height: min(28rem,calc(100dvh - var(--fixed-header-height) - 16px)); overflow-y: auto; box-shadow: 0 12px 40px #0003; z-index: 40; overscroll-behavior: contain; }
 .skill-explanation[data-mode="modal"] { inset: 0; margin: auto; max-height: calc(100dvh - 32px); }
-.skill-explanation::backdrop { background: #0009; }
+.skill-explanation::backdrop { background: #0009; transition: opacity 220ms ease; }
+.skill-explanation[data-closing]::backdrop { opacity: 0; }
+@starting-style { .skill-explanation[open]::backdrop { opacity: 0; } }
 .skill-explanation h3 { font-size: 1.25rem; }
 .explanation-close { position: absolute; right: .25rem; top: .25rem; min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--text); border-radius: 8px; font-size: 1.5rem; }
 .explanation-close:active { background: var(--surface-raised); }
@@ -61,4 +63,8 @@
 @media (hover: hover) and (pointer: fine) {
   .orbit-tool:hover .orbit-tool__face { background: var(--surface-raised); }
   .skill-item:hover { text-decoration: underline; text-underline-offset: .25em; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .orbit-tool__face { transition: scale 230ms ease-out, translate 230ms ease-out, box-shadow 230ms ease-out; }
+  .orbit-tool:hover .orbit-tool__face { scale: 1.075; translate: 0 -3px; box-shadow: 0 5px 12px #0003; }
 }

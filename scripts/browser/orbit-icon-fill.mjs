@@ -24,7 +24,7 @@ globalThis.checkOrbitIconFill = async page => {
         imageTransform:window.getComputedStyle(image).transform,hit:button.offsetWidth>=56&&button.offsetHeight>=56&&box.width>55.5&&box.height>55.5,
         decoded:image.complete&&image.naturalWidth>0};
     }));
-    check(`${width}/${theme}/edge-to-edge-rounded-icons`,actual.length===7&&actual.every(item=>item.hasFace&&item.fillsFace&&item.clipped&&item.imageTransform==="none"&&item.hit&&item.decoded),actual);
+    check(`${width}/${theme}/edge-to-edge-rounded-icons`,actual.length===9&&actual.every(item=>item.hasFace&&item.fillsFace&&item.clipped&&item.imageTransform==="none"&&item.hit&&item.decoded),actual);
     const openCode=page.locator('.orbit-tool[aria-label="OpenCode"]');
     await openCode.focus();
     await page.keyboard.press("Enter");

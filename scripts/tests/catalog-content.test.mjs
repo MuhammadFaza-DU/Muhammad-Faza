@@ -2,17 +2,20 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadModule } from "./load-module.mjs";
 
-test("catalog preserves curation and never labels the public V1 as an Astro V2 demo", async () => {
+test("portfolio versions sort by publication and open their own site and source revision", async () => {
   const { projects } = await loadModule("data/projects.ts");
   assert.deepEqual(projects.map(item => item.id), [
-    "tazk", "gamein", "stackcrate", "capify", "mariokan", "brawl-buddies",
-    "mini-notepad", "czip", "codecraft", "optimizer-ai-web", "portfolio",
+    "tazk", "gamein", "stackcrate", "capify", "esp32-laser-door-alarm", "mariokan", "brawl-buddies",
+    "mini-notepad", "czip", "codecraft", "optimizer-ai-web", "portfolio", "portfolio-v1",
   ]);
   const portfolio = projects.find(item => item.id === "portfolio");
-  assert.ok(portfolio.tags.includes("Astro"), "Card must represent current local V2");
+  const archive = projects.find(item => item.id === "portfolio-v1");
+  assert.ok(portfolio.tags.includes("Astro") && archive.tags.includes("Next.js"));
+  const {sortProjects,filterProjects} = await loadModule("lib/catalog.ts");
+  assert.deepEqual([portfolio,archive].map(p=>new URL(p.links[0].url).hostname),["mfazaa.my.id","muhammadfaza.vercel.app"]);
+  assert.notEqual(portfolio.links[1].url,archive.links[1].url);
   for (const locale of ["id", "en"]) {
-    assert.match(portfolio.content[locale].summary, /V2/);
-    for (const link of portfolio.links) assert.match(link.label?.[locale] ?? "", /V1/);
+    assert.deepEqual(filterProjects(sortProjects(projects),"portfolio","web",locale).map(p=>p.slug),["portfolio","portfolio-v1"]);
   }
   for (const item of projects) {
     if (item.firstPublished) {

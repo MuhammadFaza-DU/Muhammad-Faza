@@ -225,11 +225,38 @@ const ProfileCard = ({
 
     const release = () => aim(0, 0, false);
 
+    const tile = root.querySelector<HTMLElement>('.profile-card__tile');
+    let touchId: number | null = null;
+    let touchStarted = 0;
+    let releaseTimer = 0;
+
+    const onTouchStart = (event: PointerEvent) => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      window.clearTimeout(releaseTimer);
+      touchId = event.pointerId;
+      touchStarted = performance.now();
+      aimAt(event);
+    };
+    const onTouchEnd = (event: PointerEvent) => {
+      if (event.pointerId !== touchId) return;
+      touchId = null;
+      // Give quick taps time to light the foil; a scroll cancellation releases immediately.
+      const remaining = 140 - (performance.now() - touchStarted);
+      if (event.type === 'pointerup' && remaining > 0) {
+        releaseTimer = window.setTimeout(release, remaining);
+      } else {
+        release();
+      }
+    };
+
     const onEnter = (event: PointerEvent) => {
-      if (event.pointerType === 'mouse' && fine.matches) aimAt(event);
+      if (event.pointerType === 'mouse' && fine.matches) {
+        window.clearTimeout(releaseTimer);
+        aimAt(event);
+      }
     };
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType === 'mouse' && fine.matches) aimAt(event);
+      if (event.pointerId === touchId || (event.pointerType === 'mouse' && fine.matches)) aimAt(event);
     };
     const onLeave = (event: PointerEvent) => {
       if (event.pointerType === 'mouse') release();
@@ -238,6 +265,10 @@ const ProfileCard = ({
     root.addEventListener('pointerenter', onEnter);
     root.addEventListener('pointermove', onMove);
     root.addEventListener('pointerleave', onLeave);
+    tile?.addEventListener('pointerdown', onTouchStart);
+    tile?.addEventListener('pointerup', onTouchEnd);
+    tile?.addEventListener('pointercancel', onTouchEnd);
+    tile?.addEventListener('lostpointercapture', onTouchEnd);
 
     const observer = new ResizeObserver(() => {
       size.width = root.offsetWidth;
@@ -286,6 +317,11 @@ const ProfileCard = ({
       root.removeEventListener('pointerenter', onEnter);
       root.removeEventListener('pointermove', onMove);
       root.removeEventListener('pointerleave', onLeave);
+      window.clearTimeout(releaseTimer);
+      tile?.removeEventListener('pointerdown', onTouchStart);
+      tile?.removeEventListener('pointerup', onTouchEnd);
+      tile?.removeEventListener('pointercancel', onTouchEnd);
+      tile?.removeEventListener('lostpointercapture', onTouchEnd);
       engineRef.current = null;
     };
   }, []);

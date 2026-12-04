@@ -11,7 +11,7 @@ globalThis.checkReviewRegressions = async page => {
   await page.evaluate(()=>window.dispatchEvent(new window.PageTransitionEvent("pagehide",{persisted:true})));
   await page.setViewportSize({width:390,height:400});
   await settle();
-  check("bfcache/persisted-lifecycle",await page.locator(".featured-stack").getAttribute("data-stack")==="flow");
+  check("bfcache/persisted-lifecycle",await page.locator(".featured-stack").getAttribute("data-stack")==="constrained");
   await page.setViewportSize({width:1440,height:1000});
   await page.goto(`${origin}/en/`,{waitUntil:"networkidle"});
   await page.locator(".stack-slot").nth(1).evaluate(el=>el.scrollIntoView({block:"start"}));

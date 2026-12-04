@@ -43,6 +43,18 @@ test("API GET true-empty, OPTIONS explicit CORS and no public mutation/admin rou
   assert.deepEqual(await chronological.json(),{ok:true,order:"asc",comments:[],nextCursor:null});
 });
 
+test("portfolio version threads use separate storage keys",async t=>{
+  const {handleRequest}=await load(),{env}=setup(t);
+  for(const [i,slug] of ["portfolio","portfolio-v1"].entries()){
+    const created=await handleRequest(request("POST",input(i+1),{slug}),env,{fetch:verify({cdata:slug})});
+    assert.equal(created.status,201);
+  }
+  for(const slug of ["portfolio","portfolio-v1"]){
+    const page=await (await handleRequest(request("GET",undefined,{slug}),env)).json();
+    assert.deepEqual(page.comments.map(comment=>comment.projectSlug),[slug]);
+  }
+});
+
 test("API only acknowledges durable writes and matching retries are idempotent without fresh challenge redemption",async t=>{
   const {handleRequest}=await load(),{env,sqlite}=setup(t);
   let calls=0;

@@ -65,6 +65,8 @@ const background = featured?.background ?? catalog.recipe.background;
       {content.development.map(paragraph=><p>{paragraph}</p>)}
       <div class="detail-sources">
         {detail.sources.map(source=><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}
+        {project.id==="portfolio" && <a href={`/${locale}/project/portfolio-v1/`}>{locale==="id"?"Lihat versi sebelumnya (V1)":"View the previous version (V1)"}</a>}
+        {project.id==="portfolio-v1" && <a href={`/${locale}/project/portfolio/`}>{locale==="id"?"Lihat versi terbaru (V2)":"View the current version (V2)"}</a>}
       </div>
       </aside>
       <ProjectComments locale={locale} slug={project.slug} />

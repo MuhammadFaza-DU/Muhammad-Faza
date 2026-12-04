@@ -48,7 +48,7 @@ globalThis.checkHomeArrivalResilience=async page=>{
   await tab.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
   await tab.locator('.intro-actions a[href="/en/project/"]').click();
   await tab.waitForURL("**/en/project/");
-  check("work-CTA/real-navigation",await tab.locator("[data-catalog-card]").count()===11);
+  check("work-CTA/real-navigation",await tab.locator("[data-catalog-card]").count()===13);
   await tab.goBack();await tab.waitForURL("**/en/");
   await tab.waitForFunction(()=>document.documentElement.dataset.homeEntry==="complete",null,{timeout:15000});
   const feedback=[];
@@ -65,7 +65,7 @@ globalThis.checkHomeArrivalResilience=async page=>{
   check("secondary-buttons/press-feedback-matches",feedback.every(f=>f.scale<.99&&f.scale>.96)&&
     Math.abs(feedback[0].scale-feedback[1].scale)<.005,feedback);
   await tab.locator(".hiring-projects").click();await tab.waitForURL("**/en/project/");
-  check("hiring-CTA/real-navigation",await tab.locator("[data-catalog-card]").count()===11);
+  check("hiring-CTA/real-navigation",await tab.locator("[data-catalog-card]").count()===13);
   await context.close();
   const calmContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
   const calm=await calmContext.newPage();
@@ -81,7 +81,7 @@ globalThis.checkHomeArrivalResilience=async page=>{
   await calm.screenshot({path:".superpowers/sdd/2026-11-15-home-followup/home-phone.png"});
   await calm.locator(".intro-actions a").first().focus();await calm.keyboard.press("Enter");
   await calm.waitForURL("**/id/project/");
-  check("reduced-keyboard/CTA-goes-to-catalog",await calm.locator("[data-catalog-card]").count()===11);
+  check("reduced-keyboard/CTA-goes-to-catalog",await calm.locator("[data-catalog-card]").count()===13);
   await calmContext.close();
   const plainContext=await browser.newContext({javaScriptEnabled:false});
   const plain=await plainContext.newPage();

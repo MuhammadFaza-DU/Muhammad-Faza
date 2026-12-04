@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { loadModule } from "./load-module.mjs";
+import { projects } from "../../src/data/projects.ts";
 
 const origin="https://mfazaa.my.id";
 const read=path=>readFileSync(new URL(`../../${path}`,import.meta.url),"utf8");
@@ -10,9 +11,9 @@ const load=()=>loadModule("lib/seo.ts");
 test("SEO route inventory covers localized content but never compatibility or private paths",async()=>{
   const {indexablePaths}=await load();
   const paths=indexablePaths();
-  assert.equal(paths.length,28);
-  assert.equal(new Set(paths).size,28);
-  for(const path of ["/id/","/en/","/id/project/","/en/contact/","/id/project/codecraft-optimizer/","/en/project/mini-notepad-cpp/"])
+  assert.equal(paths.length,2*(3+projects.length));
+  assert.equal(new Set(paths).size,paths.length);
+  for(const path of ["/id/","/en/","/id/project/","/en/contact/","/id/project/portfolio-v1/","/en/project/portfolio/","/id/project/codecraft-optimizer/","/en/project/mini-notepad-cpp/"])
     assert.ok(paths.includes(path),path);
   for(const path of ["/","/404/","/project/","/contact/","/resume/","/skill/","/.env","/archive/"])
     assert.equal(paths.includes(path),false,path);
@@ -64,8 +65,8 @@ test("built sitemap advertises exactly the canonical localized HTML pages",()=>{
   const xml=read("dist/sitemap.xml");
   assert.match(xml,/xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
   const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(urls.length,28);
-  assert.equal(new Set(urls).size,28);
+  assert.equal(urls.length,2*(3+projects.length));
+  assert.equal(new Set(urls).size,urls.length);
   for(const url of urls){
     const parsed=new URL(url);
     assert.equal(parsed.origin,origin);
