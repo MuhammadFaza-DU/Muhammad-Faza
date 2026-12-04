@@ -31,7 +31,7 @@ Hosted on Cloudflare Pages, with HTTPS and a redirect from the stable
 
 - Complete Indonesian and English routes, with a language switcher and light/dark themes.
 - An interactive Lanyard card, portrait reveal with orbiting tools, and a skill explanation panel.
-- Five featured projects presented with ScrollStack, plus a searchable catalog of eleven projects.
+- Five featured projects presented with ScrollStack, plus a searchable catalog that includes the live portfolio and its V1 archive as separate works.
 - Project detail pages with implementation notes, genuine media, status, and available demo/source links.
 - Persistent project comments backed by a separate Cloudflare Worker and D1 database, with Turnstile validation.
 - A Contact form using Formspree, direct social links, and a downloadable resume.
@@ -61,12 +61,11 @@ Use Node.js **22.23.4 or newer** and npm. Dependencies are pinned through
 npm ci
 ```
 
-Copy `.env.example` to `.env.local` and set the two public frontend values:
-
-```dotenv
-PUBLIC_PROJECT_COMMENTS_API_URL=https://your-comments-worker.example
-PUBLIC_TURNSTILE_SITE_KEY=your-public-turnstile-site-key
-```
+Copy `.env.example` to `.env.local` to reproduce the published frontend. It
+contains the public Worker address and Turnstile site key already served to
+visitors. For local comment development, use your local Worker and test
+configuration instead. A fresh clone does not include visitor comments,
+Cloudflare account access, or Worker secrets.
 
 ```sh
 npm run dev
@@ -149,6 +148,10 @@ working source, public/build output, index, and reachable Git history. It emits
 redacted findings and fails closed on unsupported environment syntax. It cannot
 verify secrets that are unavailable locally.
 
-Third-party font, icon, and component notices are preserved under
-[`public/licenses/`](public/licenses/). Personal imagery and project evidence
-are not generic placeholder assets.
+## Copyright and permission
+
+I publish the source so you can see how I built the portfolio. To reuse my
+original code, writing, designs, or imagery in another project, please
+[contact me for written permission](https://mfazaa.my.id/en/contact/).
+See the [copyright notice](LICENSE). Third-party materials retain their own
+terms, including the [font, icon, and component notices](public/licenses/).

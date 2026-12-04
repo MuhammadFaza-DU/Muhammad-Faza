@@ -19,7 +19,7 @@ globalThis.checkSkillFeedback=async page=>{
     el.getAnimations().map(a=>({duration:a.effect.getTiming().duration,frames:a.effect.getKeyframes()})));
   check("item/one-small-rebound",feedback.some(a=>a.duration<=280&&a.frames.some(f=>String(f.transform).includes("1.06"))),feedback);
   check("popup/anchored-entry",await page.locator("#skill-explanation").evaluate(el=>el.open&&
-    el.getAnimations().some(a=>a.effect.getTiming().duration===240)));
+    el.getAnimations().some(a=>a.effect.getKeyframes().some(f=>String(f.transform).includes("translate(")))));
   await page.keyboard.press("Escape");await page.waitForTimeout(300);
   await page.locator(".explanation-controls button").click();
   await page.waitForTimeout(35);

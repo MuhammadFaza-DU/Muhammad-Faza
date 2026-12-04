@@ -74,7 +74,7 @@ test("public project records retain honest runtime and version boundaries",()=>{
     assert.match(byId["portfolio-v1"].content[locale].status,/V1/);
     assert.ok(projects.every(project=>project.content[locale].contribution===null));
     assert.match(projectDetails["mini-notepad"][locale].implementation,/save\/load/);
-    assert.match(projectDetails.mariokan[locale].overview.join(" "),/netlist/);
+    assert.match(projectDetails.mariokan[locale].overview.join(" "),/VGA/);
     assert.match(byId["esp32-laser-door-alarm"].content[locale].development.join(" "),/meja|bench/i);
     assert.match(byId.czip.content[locale].development.join(" "),/600/);
   }

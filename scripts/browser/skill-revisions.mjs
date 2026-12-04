@@ -18,7 +18,7 @@ globalThis.checkSkillRevisions=async page=>{
       return el.dataset.motionDirection&&!el.getAnimations().some(a=>a.playState==="running");
     });
     const groups=page.locator(".skill-loop-group");
-    for(const clone of [false,true])for(const name of ["Python","C","C++","JavaScript","TypeScript","Dart","React","Next.js","Astro","Node.js","Flutter","SQL","Hono","Express","Vite","HTML","CSS","Tailwind CSS"]){
+    for(const clone of [false,true])for(const name of ["Python","C","C++","VHDL","JavaScript","TypeScript","Dart","React","Next.js","Astro","Node.js","Flutter","SQL","Hono","Express","Vite","HTML","CSS","Tailwind CSS"]){
       await page.mouse.move(0,180);
       await page.locator(".skill-loop").hover();await frames();
       await page.waitForFunction(()=>document.querySelector(".skill-showcase").dataset.technologyPaused==="true",null,{timeout:1500})
@@ -53,6 +53,7 @@ globalThis.checkSkillRevisions=async page=>{
         (await page.locator("#skill-explanation p").innerText()).length>20,{opened,title,trace:await page.evaluate(()=>window.skillClickTrace)});
       if(opened){
         await page.locator(".explanation-close").click();
+        await page.waitForSelector("#skill-explanation:not([open])",{state:"attached"});
         await page.locator(".skill-loop-track").evaluate(el=>el.style.removeProperty("transform"));
         await frames();const a=await sample();await frames();const b=await sample();
         check(`${locale}/${clone?"copy":"original"}/${name}/close-resumes`,a.tech!==b.tech&&b.paused[1]==="false",{a,b});

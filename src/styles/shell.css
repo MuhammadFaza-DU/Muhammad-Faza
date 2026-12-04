@@ -1,4 +1,4 @@
-.site-header { position: fixed; inset: 0 0 auto; z-index: 100; background: color-mix(in srgb,var(--canvas) 86%,transparent); backdrop-filter: blur(12px); padding-top: env(safe-area-inset-top); }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 100; background: color-mix(in srgb,var(--canvas) 86%,transparent); backdrop-filter: blur(12px); padding-top: env(safe-area-inset-top); container: site-header / inline-size; }
 .header-inner { display: flex; flex-direction: column; gap: .25rem; padding-block: .5rem; }
 .brand { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; text-decoration: none; font-size: .9375rem; font-weight: 600; letter-spacing: -.02em; min-width: 0; }
 .brand-mark { width: 44px; flex: none; }
@@ -51,7 +51,7 @@ body:has(.site-header:not([data-mode="normal"])) .page-main { padding-top: 20px;
 .footer-socials a:active { opacity: .65; }
 @media (hover: hover) { .footer-socials a:hover { background: var(--surface-raised); } }
 .site-footer small { color: var(--text-secondary); font-size: .8125rem; }
-@media (max-width: 63.99rem) {
+@container site-header (width < 40em) {
   .header-inner { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: .25rem; align-items: center; }
   .site-header .brand { grid-column: 1; grid-row: 1; }
   .header-nav { grid-column: 2; grid-row: 1; }
@@ -70,10 +70,13 @@ body:has(.site-header:not([data-mode="normal"])) .page-main { padding-top: 20px;
   .preferences .language-options { position: static; margin-top: .375rem; }
   .preferences .theme-toggle { justify-content: space-between; }
 }
-@media (min-width: 64rem) {
-  .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: .5rem; }
+@container site-header (width >= 40em) {
+  .header-inner { --header-preferences: inline; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: .5rem; }
   .brand { grid-column: 1; grid-row: 1; justify-self: start; }
   .preferences { grid-column: 3; grid-row: 1; justify-self: end; }
   .header-nav { grid-column: 2; grid-row: 1; }
   .site-header:not([data-mode="normal"]) .header-inner { display: flex; }
+}
+@container site-header (40em <= width < 64em) {
+  .header-nav .gooey-nav { --gn-x: .625rem; }
 }

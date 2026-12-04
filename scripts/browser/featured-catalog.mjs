@@ -10,7 +10,7 @@ globalThis.checkFeaturedCatalog = async page => {
       if(!await page.locator("[data-theme-toggle]").isVisible())await page.locator("[data-preferences-trigger]").click();
       await page.locator("[data-theme-toggle]").click();await page.keyboard.press("Escape");
     }
-    for(const [index,id] of ["tazk","gamein","stackcrate","capify","mariokan"].entries()) {
+    for(const [index,id] of ["tazk","gamein","stackcrate","esp32-laser-door-alarm","mariokan"].entries()) {
       await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       await page.locator(".stack-slot").nth(index).evaluate((el,index)=>{

@@ -18,12 +18,11 @@ test("catalog keeps the selected works with bilingual content and honest links",
   assert.equal(projects.find(p => p.id === "capify").links.some(l => l.kind === "source"), false);
 });
 
-test("skills contain seven tools and eighteen technologies with explanations in both languages", async () => {
+test("skills include the embedded tools and VHDL with explanations in both languages", async () => {
   const { tools, technologies } = await loadModule("data/skills.ts");
-  assert.equal(tools.length, 7);
-  assert.equal(technologies.length, 18);
-  assert.deepEqual(tools.map(s => s.name), ["Arduino", "VS Code", "MATLAB", "MySQL", "OpenCode", "Supabase", "Figma"]);
-  assert.equal(new Set([...tools, ...technologies].map(s => s.id)).size, 25);
+  assert.deepEqual(tools.map(s => s.name), ["Arduino", "VS Code", "MATLAB", "MySQL", "OpenCode", "Supabase", "Figma", "Microchip Studio", "Vivado"]);
+  assert.ok(technologies.some(skill=>skill.name==="VHDL"));
+  assert.equal(new Set([...tools, ...technologies].map(s => s.id)).size, tools.length+technologies.length);
   for (const skill of [...tools, ...technologies]) {
     assert.ok(skill.description.id && skill.description.en);
     assert.equal(skill.group, tools.includes(skill) ? "tool" : "technology");

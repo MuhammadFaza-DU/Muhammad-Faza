@@ -7,7 +7,7 @@ globalThis.checkStats = async page => {
   const initial=await page.locator("[data-stats-years]").textContent();
   check("initial/browser-year",initial==="2",initial);
   check("catalog-count",await page.locator("[data-stats-projects]").textContent()==="13");
-  check("technology-count",await page.locator("[data-stats-technologies]").textContent()==="18");
+  check("technology-count",await page.locator("[data-stats-technologies]").textContent()==="19");
   await page.clock.runFor(2200);
   const after=await page.locator("[data-stats-years]").textContent();
   check("open-page/new-year-without-rebuild",after==="3",after);

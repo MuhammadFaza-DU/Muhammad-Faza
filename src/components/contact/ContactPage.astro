@@ -17,12 +17,16 @@ const t=copy[locale];
       <h2 data-motion-layer>{t.contact.profiles}</h2>
       <p class="muted" data-motion-layer>{t.contact.profilesLead}</p>
       <div class="social-grid" data-motion-layer>
-        {contactChannels.map(channel=><a class="social-channel" href={channel.url}
+        {contactChannels.map(channel=><>
+          {channel.id === "email" && <Fragment set:html="<!--email_off-->" />}
+          <a class="social-channel" href={channel.url}
           target={channel.id==="email"?undefined:"_blank"} rel={channel.id==="email"?undefined:"noreferrer"}>
           <img src={channel.icon} width="28" height="28" alt="" loading="lazy" />
           <span class="social-name">{channel.label}</span>
           <span class="social-handle">{channel.handle}</span>
-        </a>)}
+          </a>
+          {channel.id === "email" && <Fragment set:html="<!--/email_off-->" />}
+        </>)}
       </div>
     </div>
     <ContactForm locale={locale}/>

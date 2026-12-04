@@ -57,12 +57,13 @@ const entries: Entry[] = [
     development: ["Catatan pengujian mencakup rangkaian di meja. Pemasangan di pintu belum diuji.", "The test notes cover the bench circuit. A doorway installation has not been tested."],
   },
   {
-    id: "mariokan", title: "MarioKan", category: "hardware", tags: ["Architecture", "Hardware"],
+    id: "mariokan", title: "MarioKan", category: "hardware", tags: ["VHDL", "Basys 3", "Vivado"],
     repo: "MarioKan",
-    summary: ["Eksplorasi arsitektur hardware dengan diagram dan probe mandiri.", "A hardware architecture exploration with diagrams and standalone probes."],
-    status: ["Arsitektur & probe", "Architecture & probes"],
-    detail: ["Materi MarioKan saat ini berfokus pada rancangan arsitektur dan probe mandiri, bukan demonstrasi game-on-board yang sudah selesai.", "MarioKan currently focuses on architecture design and standalone probes, not a completed game-on-board demonstration."],
-    development: ["Diagram yang tersedia menjelaskan rancangan arsitektur. Hasil hardware, netlist tersintesis, dan gameplay belum ditunjukkan oleh materi tersebut.", "The available diagram documents the architecture design. It does not demonstrate finished hardware, a synthesized netlist, or gameplay."],
+    evidenceRef: "0d448a79cbaf731fef1834708d9ff2ce17d8aebe",
+    summary: ["Platformer tiga level yang dimainkan dengan lima tombol Basys 3 dan ditampilkan lewat VGA.", "A three-level platformer played with five buttons on a Basys 3 board and displayed over VGA."],
+    status: ["Demo di Basys 3", "Basys 3 hardware demo"],
+    detail: ["FPGA menjalankan logika permainan dan menggambar tiap piksel langsung ke monitor.", "The FPGA runs the game logic and draws each pixel directly to the monitor."],
+    development: ["Rekaman tim memperlihatkan ketiga level dan akhir permainan di monitor fisik. Sebagian skenario uji pada board masih terbuka.", "The team's recording shows all three levels and the ending on a physical monitor. Some board test scenarios remain open."],
   },
   {
     id: "brawl-buddies", title: "Brawl Buddies: Chaos Kitchen", category: "web", tags: ["React", "TypeScript", "Phaser", "Vite"],

@@ -3,8 +3,21 @@ import { registerPageEnhancement } from "./lifecycle";
 
 let saved: unknown = null;
 try { saved = localStorage.getItem("faza-theme"); } catch { /* Storage is optional. */ }
+
+function applyTheme(doc: Document) {
+  const theme = resolveTheme(saved);
+  doc.documentElement.dataset.theme = theme;
+  doc.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0A0A0A" : "#FFFFFF");
+  const toggle = doc.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  if (toggle) {
+    toggle.setAttribute("aria-pressed", String(theme === "dark"));
+    const text = toggle.querySelector<HTMLElement>("[data-theme-state]");
+    if (text) text.textContent = toggle.dataset[theme]!;
+  }
+}
+
 document.addEventListener("astro:before-swap", event => {
-  event.newDocument.documentElement.dataset.theme = resolveTheme(saved);
+  applyTheme(event.newDocument);
 });
 registerPageEnhancement("preferences", () => {
   const controller = new AbortController();
@@ -15,22 +28,12 @@ registerPageEnhancement("preferences", () => {
     if(language)language.open=false;
     if(restore)languageTrigger?.focus({preventScroll:true});
   };
-  function apply() {
-    const theme = resolveTheme(saved);
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0A0A0A" : "#FFFFFF");
-    if (toggle) {
-      toggle.setAttribute("aria-pressed",String(theme === "dark"));
-      const text = toggle.querySelector<HTMLElement>("[data-theme-state]");
-      if (text) text.textContent = theme === "dark" ? toggle.dataset.dark! : toggle.dataset.light!;
-    }
-  }
   if (toggle) {
     toggle.disabled = false;
     toggle.addEventListener("click",() => {
       saved = resolveTheme(saved) === "dark" ? "light" : "dark";
       try { localStorage.setItem("faza-theme",String(saved)); } catch { /* Session preference remains active. */ }
-      apply();
+      applyTheme(document);
     },{signal:controller.signal});
   }
   language?.addEventListener("keydown",event=>{
@@ -70,6 +73,6 @@ registerPageEnhancement("preferences", () => {
       try { localStorage.setItem("faza-locale",link.dataset.locale!); } catch { /* Native fallback remains available. */ }
     },{signal:controller.signal});
   }
-    apply();
+  applyTheme(document);
   return () => controller.abort();
 });

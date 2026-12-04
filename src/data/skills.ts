@@ -8,12 +8,15 @@ const toolEntries = [
   ["opencode", "OpenCode", "Coding agent yang menggunakan model AI untuk membaca, menulis, dan memeriksa kode dengan tools pengembangan.", "A coding agent that uses AI models and development tools to read, write, and check code."],
   ["supabase", "Supabase", "Platform berbasis Postgres untuk database, autentikasi, penyimpanan, dan layanan aplikasi.", "A Postgres-based platform for databases, authentication, storage, and application services."],
   ["figma", "Figma", "Alat desain kolaboratif untuk merancang antarmuka, menyusun komponen, dan mencoba prototype.", "A collaborative design tool for designing interfaces, organizing components, and trying prototypes."],
+  ["microchip-studio", "Microchip Studio", "IDE untuk menulis firmware, memprogram chip, dan menelusuri jalannya kode pada mikrokontroler AVR dan SAM.", "An IDE for writing firmware, programming chips, and stepping through code on AVR and SAM microcontrollers."],
+  ["vivado", "Vivado", "Perangkat lunak untuk menyimulasikan rangkaian digital, memeriksa timing, dan menghasilkan bitstream untuk FPGA AMD.", "Design software for simulating digital circuits, checking timing, and generating a bitstream for AMD FPGAs."],
 ] as const;
 
 const technologyEntries = [
   ["python", "Python", "Bahasa pemrograman untuk otomasi, pengolahan data, dan pengembangan Machine Learning.", "A programming language for automation, data processing, and Machine Learning development."],
   ["c", "C", "Bahasa pemrograman untuk mengelola memori secara langsung dan berinteraksi dengan perangkat keras.", "A programming language for direct memory management and working with hardware."],
   ["cpp", "C++", "Bahasa pemrograman yang menggabungkan pengelolaan memori dengan fitur seperti class dan template untuk menyusun sistem atau aplikasi.", "A programming language combining memory management with classes and templates for building systems and applications."],
+  ["vhdl", "VHDL", "Bahasa deskripsi perangkat keras untuk memodelkan rangkaian digital, menguji perilakunya dalam simulasi, dan menerapkannya pada FPGA.", "A hardware description language for modeling digital circuits, testing their behavior in simulation, and implementing them on an FPGA."],
   ["javascript", "JavaScript", "Bahasa yang menjalankan interaksi di browser dan juga aplikasi server.", "A language for browser interactions and server applications."],
   ["typescript", "TypeScript", "JavaScript dengan pemeriksaan tipe untuk menemukan ketidaksesuaian data sebelum program dijalankan.", "JavaScript with type checking to catch mismatched data before the program runs."],
   ["dart", "Dart", "Bahasa pemrograman yang digunakan bersama Flutter untuk membangun aplikasi.", "A programming language used with Flutter to build applications."],
@@ -34,7 +37,7 @@ const technologyEntries = [
 function records(entries: readonly (readonly [string, string, string, string])[], group: SkillRecord["group"]): SkillRecord[] {
   return entries.map(([id, name, indonesian, english]) => ({
     id, name, group, description: { id: indonesian, en: english },
-    ...(group === "tool" ? { assetId: id } : {}),
+    ...(group === "tool" ? { assetId: `${id}.${["microchip-studio","vivado"].includes(id)?"png":"svg"}` } : {}),
   }));
 }
 

@@ -127,62 +127,61 @@
     ]
   },
   {
-    "id": "capify",
-    "view": "catalog",
-    "sourcePath": "assets/masters/project-screens/capify-featured-wide.png",
-    "sourceUrl": "https://capify-v1-demo.vercel.app/",
-    "sourceRef": "Genuine public interface captured 2026-11-16 at 1600x900 and independently at 600x1100; demo frontend only",
-    "sourceSha256": "414735908dbe06e80d7175134277b4c7e72471fb7675d19f608cab680db9374a",
-    "kind": "screenshot",
-    "fit": "cover",
-    "background": "#09090b",
+    "id": "esp32-laser-door-alarm",
+    "view": "documentation",
+    "sourcePath": "assets/masters/project-screens/esp32-prototipe-meja.jpg",
+    "sourceUrl": "https://raw.githubusercontent.com/MuhammadFaza-DU/esp32-laser-door-alarm/1959aac1a6948d0e27f3730ee278b97663e105f2/docs/assets/prototipe-meja.jpg",
+    "sourceRef": "Photograph of the bench prototype",
+    "sourceSha256": "04fd24a1515c0a2b4e7c0fa7e6f8e6e0b64f370ee54945610869c1ecadda0c3a",
+    "kind": "photo",
+    "fit": "contain",
+    "background": "#30261e",
     "outputs": [
       {
-        "path": "media/projects/capify/featured-catalog-wide.webp",
-        "width": 1600,
-        "height": 900,
-        "sourcePath": "assets/masters/project-screens/capify-featured-wide.png",
-        "sourceSha256": "414735908dbe06e80d7175134277b4c7e72471fb7675d19f608cab680db9374a"
+        "path": "media/projects/esp32-laser-door-alarm/featured-catalog-wide.webp",
+        "width": 1200,
+        "height": 675,
+        "sourcePath": "assets/masters/project-screens/esp32-prototipe-meja.jpg",
+        "sourceSha256": "04fd24a1515c0a2b4e7c0fa7e6f8e6e0b64f370ee54945610869c1ecadda0c3a"
       },
       {
-        "path": "media/projects/capify/featured-catalog-tall.webp",
-        "width": 600,
-        "height": 1100,
-        "sourcePath": "assets/masters/project-screens/capify-featured-tall.png",
-        "sourceSha256": "ef913ca4ac8ffd92687fe899df54e3486cb28851fddf97b2553fdf43842ec70a"
+        "path": "media/projects/esp32-laser-door-alarm/featured-catalog-tall.webp",
+        "width": 900,
+        "height": 1200,
+        "sourcePath": "assets/masters/project-screens/esp32-prototipe-meja.jpg",
+        "sourceSha256": "04fd24a1515c0a2b4e7c0fa7e6f8e6e0b64f370ee54945610869c1ecadda0c3a"
       }
     ],
     "homeOnly": true
   },
   {
     "id": "mariokan",
-    "view": "architecture",
-    "sourcePath": "assets/masters/catalog/mariokan.png",
-    "sourceUrl": "https://github.com/MuhammadFaza-DU/MarioKan/tree/d584d7e876cf2b4025b281f05427e114c2f6abe7",
-    "sourceRef": "Original repository architecture diagram; full diagram wide and central controller/player/collision excerpt tall; design, not finished hardware",
-    "sourceSha256": "5cc47969a51b2a81e5434d4c1c2c123cc7d21c9f7140d2c7e4975c9affae37e2",
-    "kind": "architecture",
+    "view": "documentation",
+    "sourcePath": "assets/masters/project-screens/mariokan-level-3.jpg",
+    "sourceUrl": "https://raw.githubusercontent.com/MuhammadFaza-DU/MarioKan/0d448a79cbaf731fef1834708d9ff2ce17d8aebe/docs/media/p3/level-3.jpg",
+    "sourceRef": "Level 3 at 06:02 in the P3 recording; narrow layout also shows the team’s board setup",
+    "sourceSha256": "246b816027636a4a33a114ee5822bcf7892611bc323c73c466cc62913132d153",
+    "kind": "photo",
     "fit": "contain",
-    "background": "#ffffff",
+    "background": "#231d2a",
     "outputs": [
       {
         "path": "media/projects/mariokan/featured-catalog-wide.webp",
-        "width": 1600,
-        "height": 900,
-        "sourcePath": "assets/masters/catalog/mariokan.png",
-        "sourceSha256": "5cc47969a51b2a81e5434d4c1c2c123cc7d21c9f7140d2c7e4975c9affae37e2"
+        "width": 624,
+        "height": 351,
+        "sourcePath": "assets/masters/project-screens/mariokan-level-3.jpg",
+        "sourceSha256": "246b816027636a4a33a114ee5822bcf7892611bc323c73c466cc62913132d153"
       },
       {
         "path": "media/projects/mariokan/featured-catalog-tall.webp",
         "width": 600,
         "height": 1100,
-        "sourcePath": "assets/masters/catalog/mariokan.png",
-        "sourceSha256": "5cc47969a51b2a81e5434d4c1c2c123cc7d21c9f7140d2c7e4975c9affae37e2",
-        "excerpt": {
-          "left": 1100,
-          "top": 440,
-          "width": 1400,
-          "height": 1450
+        "sourcePath": "assets/masters/project-screens/mariokan-level-3.jpg",
+        "sourceSha256": "246b816027636a4a33a114ee5822bcf7892611bc323c73c466cc62913132d153",
+        "secondarySource": {
+          "path": "assets/masters/project-screens/mariokan-basys3.jpg",
+          "url": "https://raw.githubusercontent.com/MuhammadFaza-DU/MarioKan/0d448a79cbaf731fef1834708d9ff2ce17d8aebe/docs/media/p3/basys3-setup.jpg",
+          "sha256": "cd582668336a8ce9c6a82db92e165d4c0fb08eabb02ae02852d12bbe30d1776e"
         }
       }
     ],

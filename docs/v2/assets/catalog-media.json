@@ -229,21 +229,21 @@
   {
     "id": "mariokan",
     "alt": {
-      "id": "Diagram arsitektur MarioKan untuk FPGA Basys 3, bukti rancangan bukan hardware selesai.",
-      "en": "MarioKan FPGA Basys 3 architecture diagram, design evidence rather than completed hardware."
+      "id": "Mario melewati celah lava di level 3, dengan gunung api di latar monitor VGA.",
+      "en": "Mario crosses a lava gap in level 3 with a volcano in the background on the VGA display."
     },
     "recipe": {
-      "kind": "contain",
-      "background": "#ffffff"
+      "kind": "photo",
+      "background": "#231d2a"
     },
     "sources": [
       {
-        "path": "assets/masters/catalog/mariokan.png",
-        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/MarioKan/d584d7e876cf2b4025b281f05427e114c2f6abe7/docs/diagram/arsitektur.png",
-        "state": "Actual approved functional diagram from pinned repo, 2026-11-15",
-        "sha256": "5cc47969a51b2a81e5434d4c1c2c123cc7d21c9f7140d2c7e4975c9affae37e2",
-        "width": 3456,
-        "height": 2283
+        "path": "assets/masters/project-screens/mariokan-level-3.jpg",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/MarioKan/0d448a79cbaf731fef1834708d9ff2ce17d8aebe/docs/media/p3/level-3.jpg",
+        "state": "Frame at 06:02 in the team's P3 recording",
+        "sha256": "246b816027636a4a33a114ee5822bcf7892611bc323c73c466cc62913132d153",
+        "width": 624,
+        "height": 351
       }
     ],
     "outputs": [
@@ -251,19 +251,19 @@
         "path": "media/catalog/mariokan-320.webp",
         "width": 320,
         "height": 200,
-        "sha256": "8b06835b55471d4f2205dbae82c92d2797a2027f2bc07129b1fa7172ba9db6ff"
+        "sha256": "087db19594e432daec1141706507e8c0074e464a8f10836c1f4f65ac2d6a206a"
       },
       {
         "path": "media/catalog/mariokan-640.webp",
         "width": 640,
         "height": 400,
-        "sha256": "0dfb803619a5f78a2e66fd647a6c9c0acab8aa217839b9d233b78d3759d2dfc3"
+        "sha256": "ea5c09bc5a65d3a4e44d639bcd4ecd6470413809454c4ad6a5bc05c658a5c87f"
       },
       {
         "path": "media/catalog/mariokan-960.webp",
         "width": 960,
         "height": 600,
-        "sha256": "9ec44e11401417ae9be8192b46ed538b69008a0b57ff576880e3ae5bb75bd4ca"
+        "sha256": "29167745087384e5ae83e94081971a7c9d70a83dd548dfc77329a74fd7b508f0"
       }
     ]
   },

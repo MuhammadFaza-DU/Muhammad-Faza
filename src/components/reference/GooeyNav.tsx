@@ -653,14 +653,16 @@ const GooeyNav = ({
         }
         if (drop.state === 'flying') {
           drop.emerged = Math.min(1, drop.emerged + dt / emergeTime);
+          const t = clamp01((now - (drop.start ?? now)) / 1000 / (drop.duration ?? 1));
           const source = pills.get(drop.source);
           if (source && drop.given < drop.mass) {
-            const step = Math.min(drop.mass * (dt / emergeTime), drop.mass - drop.given);
+            const remaining = drop.mass - drop.given;
+            // Travel uses wall time; a late frame can reach the destination before capped steps finish the transfer.
+            const step = t === 1 ? remaining : Math.min(drop.mass * (dt / emergeTime), remaining);
             source.mass = Math.max(0, source.mass - step);
             source.outgoing = Math.max(0, source.outgoing - step);
             drop.given += step;
           }
-          const t = clamp01((now - (drop.start ?? now)) / 1000 / (drop.duration ?? 1));
           const eased = travelEase(t);
           const [x0, y0, x1, y1, x2, y2, x3, y3] = drop.path ?? [
             drop.x,
@@ -760,7 +762,16 @@ const GooeyNav = ({
       render();
     };
 
+    // A persisted list can miss pointerleave during a route swap.
+    const clearStaleHover = () => {
+      if (hover.index >= 0 && !list.children[hover.index]?.matches(':hover')) {
+        hover.index = -1;
+        wake();
+      }
+    };
+
     const go = (index: number, animate: boolean) => {
+      clearStaleHover();
       if (index === target) return;
       if (!rects[index] || !animate || reduced || keyboardInput || target < 0) {
         settle(index);
@@ -843,6 +854,7 @@ const GooeyNav = ({
 
     list.addEventListener('pointerover', onOver);
     list.addEventListener('pointerleave', onLeave);
+    document.addEventListener('pointermove', clearStaleHover, { capture: true, passive: true });
 
     measure();
     settle(indexRef.current);
@@ -867,6 +879,7 @@ const GooeyNav = ({
       resizeObserver.disconnect();
       list.removeEventListener('pointerover', onOver);
       list.removeEventListener('pointerleave', onLeave);
+      document.removeEventListener('pointermove', clearStaleHover, true);
       list.removeEventListener('keydown', onKeyboard);
       list.removeEventListener('pointerdown', onPointer);
       motion.removeEventListener('change', onMotionChange);

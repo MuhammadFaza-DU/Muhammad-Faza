@@ -5,7 +5,7 @@ globalThis.checkCatalogKeyboard = async page => {
   for(const [locale,theme] of [["id","light"],["en","dark"]]) {
     await page.goto(`http://127.0.0.1:4321/${locale}/project/`,{waitUntil:"networkidle"});
     await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;},theme);
-    for(const [category,want] of [["app",1],["hardware",1],["hybrid",0],["tools",4],["web",5],["all",11]]) {
+    for(const [category,want] of [["app",1],["hardware",1],["hybrid",1],["tools",4],["web",5],["all",12]]) {
       await page.locator(`[data-catalog-category="${category}"]`).click();
       const count=await page.locator("[data-catalog-card]:not([hidden])").count();
       check(`${locale} ${category} control filters actual records`,count===want,count);
