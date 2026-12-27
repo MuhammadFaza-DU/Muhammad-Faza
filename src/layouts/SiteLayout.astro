@@ -12,6 +12,7 @@ import "../styles/opening.css";
 import OpeningScreen from "../components/shell/OpeningScreen.astro";
 import openingBootstrap from "../client/opening-bootstrap.js?raw";
 import { identityGraph, jsonLd, seoForPath } from "../lib/seo";
+import { projectPreviews } from "../data/project-previews";
 const { locale, title, description, page = "home", slug } = Astro.props as {
   locale: Locale; title: string; description: string; page?: PageKind; slug?: string;
 };
@@ -19,6 +20,9 @@ const t = copy[locale];
 const pathname = Astro.url.pathname;
 const origin = Astro.site;
 const seo = seoForPath(pathname);
+const preview = page === "detail" && locale === "en"
+  ? projectPreviews.find(item => item.slug === slug)
+  : undefined;
 ---
 <!doctype html>
 <html lang={locale} data-page-kind={page} transition:animate="none">
@@ -30,6 +34,19 @@ const seo = seoForPath(pathname);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(seo.canonicalPath, origin)} />
+    {preview && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={new URL(seo.canonicalPath, origin)} />
+        <meta property="og:title" content={preview.title} />
+        <meta property="og:description" content={preview.description} />
+        <meta property="og:image" content={new URL(`/media/share/${preview.slug}.jpg`, origin)} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content={String(preview.image.width)} />
+        <meta property="og:image:height" content={String(preview.image.height)} />
+        <meta property="og:image:alt" content={preview.alt} />
+      </>
+    )}
     {Object.entries(seo.alternates).map(([language, path]) => (
       <link rel="alternate" hreflang={language} href={new URL(path, origin)} />
     ))}

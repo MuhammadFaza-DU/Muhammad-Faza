@@ -1,12 +1,55 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import sharp from "sharp";
 import { loadModule } from "./load-module.mjs";
 import { projects } from "../../src/data/projects.ts";
 
 const origin="https://mfazaa.my.id";
 const read=path=>readFileSync(new URL(`../../${path}`,import.meta.url),"utf8");
 const load=()=>loadModule("lib/seo.ts");
+
+const previews = [
+  ["esp32-laser-door-alarm", "ESP32 Laser Door Alarm", /laser beam/i],
+  ["tazk", "Tazk", /offline/i],
+  ["mariokan", "MarioKan", /FPGA/],
+];
+
+for (const [slug, name, subject] of previews) {
+  test(`English ${slug} preview links to its own detail and matching JPEG`, async () => {
+    const path = `/en/project/${slug}/`;
+    const head = read(`dist${path}index.html`).split("</head>")[0];
+    const tags = [...head.matchAll(/<meta property="(og:[^"]+)" content="([^"]*)"/g)];
+    const meta = new Map(tags.map(([,key,value]) => [key,value]));
+    assert.equal(meta.size, tags.length, "duplicate Open Graph tags");
+    assert.equal(meta.get("og:url"), origin + path);
+    assert.equal(meta.get("og:type"), "website");
+    assert.ok(meta.get("og:title").startsWith(name) && meta.get("og:title").length >= 15);
+    assert.match(meta.get("og:description"), subject);
+    assert.ok(meta.get("og:description").length >= 100);
+    assert.ok(meta.get("og:image:alt").trim());
+    assert.equal(meta.get("og:image"), `${origin}/media/share/${slug}.jpg`);
+    const file = `dist/media/share/${slug}.jpg`;
+    const {format,width,height} = await sharp(file).metadata();
+    assert.equal(format, "jpeg");
+    assert.equal(meta.get("og:image:type"), "image/jpeg");
+    assert.equal(meta.get("og:image:width"), String(width));
+    assert.equal(meta.get("og:image:height"), String(height));
+    const source = `public/media/catalog/${slug}-960.webp`;
+    const [actual, expected] = await Promise.all([file,source].map(image =>
+      sharp(image).resize(64,40).raw().toBuffer()));
+    const error = actual.reduce((sum,v,i) => sum + Math.abs(v-expected[i]),0);
+    assert.ok(error / actual.length < 3, "preview does not match the catalog photo");
+  });
+}
+
+test("the three English project previews stay off other pages", async () => {
+  const {indexablePaths} = await load();
+  for (const path of indexablePaths()) {
+    if (previews.some(([slug]) => path === `/en/project/${slug}/`)) continue;
+    assert.doesNotMatch(read(`dist${path}index.html`), /property="og:image" content="[^"]*\/media\/share\//, path);
+  }
+});
 
 test("SEO route inventory covers localized content but never compatibility or private paths",async()=>{
   const {indexablePaths}=await load();
