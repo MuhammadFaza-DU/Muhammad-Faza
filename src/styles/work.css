@@ -35,3 +35,31 @@
   .featured-info { margin: 1rem; padding: 1rem; width: calc(100% - 2rem); gap: .75rem; }
   .media-tazk .featured-image img { object-fit: cover; object-position: center top; }
 }
+@container (width < 16rem) {
+  .media-esp32-laser-door-alarm + .featured-info {
+    margin: .375rem;
+    width: calc(100% - .75rem);
+    padding: .5rem;
+    overflow-wrap: anywhere;
+  }
+  .media-esp32-laser-door-alarm + .featured-info .button { padding-inline: .5rem; }
+}
+@media (min-width: 48rem) {
+  @container (width < 31rem) {
+    .featured-card:has(.media-esp32-laser-door-alarm) { grid-template-rows: 56.25cqi auto; }
+    .media-esp32-laser-door-alarm { position: relative; grid-area: 1/1; height: auto; }
+    .media-esp32-laser-door-alarm + .featured-info { grid-area: 2/1; max-width: none; }
+  }
+  @container (min-width: 31rem) {
+    /* The board ends two thirds of the way across the rotated photo. */
+    .media-esp32-laser-door-alarm + .featured-info {
+      justify-self: end;
+      width: calc(32.5% - 1rem);
+    }
+  }
+  @container (31rem <= width < 42rem) {
+    .media-esp32-laser-door-alarm + .featured-info { padding: .75rem; gap: .5rem; margin: .75rem; width: calc(32.5% - .75rem); }
+    .media-esp32-laser-door-alarm + .featured-info h3 { font-size: 1.25rem; }
+    .media-esp32-laser-door-alarm + .featured-info p { line-height: 1.35; margin-top: .375rem; }
+  }
+}

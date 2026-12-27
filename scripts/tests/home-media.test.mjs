@@ -4,6 +4,35 @@ import { createHash } from "node:crypto";
 import sharp from "sharp";
 import test from "node:test";
 
+test("ESP32 thumbnails keep the light breadboard above the dark board without sidebars",async()=>{
+  const sample=async (file,x,y)=>{
+    const {channels}=await sharp(`public/media/${file}.webp`).resize(100,100,{fit:"fill"})
+      .extract({left:x,top:y,width:10,height:10}).png().toBuffer().then(bytes=>sharp(bytes).stats());
+    return channels[1].mean;
+  };
+  const id="esp32-laser-door-alarm";
+  for(const width of [320,640,960]){
+    const file=`catalog/${id}-${width}`;
+    assert.ok(await sample(file,43,18)>130,`breadboard missing at ${width}`);
+    assert.ok(await sample(file,35,72)<95,`ESP32 missing at ${width}`);
+    assert.ok(await sample(file,0,42)>75,`left padding at ${width}`);
+    assert.ok(await sample(file,90,42)>75,`right padding at ${width}`);
+  }
+});
+
+test("ESP32 Featured uses one unfiltered landscape photograph across the full frame on desktop and phone",async()=>{
+  for(const [variant,width,height] of [["wide",1200,675],["tall",900,675]]){
+    const file=new URL(`../../public/media/projects/esp32-laser-door-alarm/featured-catalog-${variant}.webp`,import.meta.url);
+    const {data,info}=await sharp(readFileSync(file)).raw().toBuffer({resolveWithObject:true});
+    assert.deepEqual([info.width,info.height],[width,height]);
+    const source=sharp(readFileSync(new URL("../../assets/masters/project-screens/esp32-prototipe-meja.jpg",import.meta.url))).rotate(-90);
+    const expected=await source.resize(width,height,{fit:"cover",position:"centre"}).raw().toBuffer();
+    // Allow lossy WebP compression but catch a second photo, blurred fill or borders.
+    const error=data.reduce((sum,value,i)=>sum+Math.abs(value-expected[i]),0)/data.length;
+    assert.ok(error<5,`${variant} deviates from the original photograph (${error})`);
+  }
+});
+
 test("featured images declare actual derivative dimensions, not invented preview proportions", () => {
   const manifest = JSON.parse(readFileSync(new URL("../../docs/v2/assets/manifest.json",import.meta.url),"utf8"));
   const html = readFileSync(new URL("../../dist/en/index.html",import.meta.url),"utf8");

@@ -26,6 +26,7 @@ globalThis.checkFeaturedCatalog = async page => {
       const actual=await page.locator(`.media-${id} img`).evaluate(img=>({
         src:img.currentSrc,width:img.naturalWidth,height:img.naturalHeight,
         card:img.closest(".featured-card").getBoundingClientRect().toJSON(),
+        photo:img.getBoundingClientRect().toJSON(),
         info:img.closest(".featured-card").querySelector(".featured-info").getBoundingClientRect().toJSON(),
         source:img.closest("picture").querySelector("source").media,
         foremost:(()=>{
@@ -35,9 +36,21 @@ globalThis.checkFeaturedCatalog = async page => {
       }));
       const variant=width<768?"tall":"wide";
       check(`${locale}/${width}/${theme}/${id}/catalog-source`,actual.src.endsWith(`/media/projects/${id}/featured-catalog-${variant}.webp`),actual);
+      const alarm=id==="esp32-laser-door-alarm";
       check(`${locale}/${width}/${theme}/${id}/media-panel-geometry`,actual.info.bottom<=actual.card.bottom+1&&actual.info.top>=actual.card.top-1&&
         (width<768?actual.card.height/actual.card.width>=16/9-.02:Math.abs(actual.card.width/actual.card.height-16/9)<.02),actual);
       check(`${locale}/${width}/${theme}/${id}/actual-visible-card`,actual.foremost,actual);
+      if(alarm && variant==="tall") {
+        const {photo,card,info}=actual;
+        check(`${locale}/${width}/${theme}/${id}/full-bleed-photo`,actual.width>actual.height&&
+          ["top","bottom","left","right"].every(edge=>Math.abs(photo[edge]-card[edge])<1)&&
+          Math.abs(info.left-card.left-16)<1&&Math.abs(card.bottom-info.bottom-16)<1,actual);
+      }
+      if(alarm && variant==="wide") {
+        // The board ends at x=791 in the 1200px rotated photograph.
+        const boardRight=actual.card.left+actual.card.width*791/1200;
+        check(`${locale}/${width}/${theme}/${id}/board-visible`,actual.info.left>boardRight,actual);
+      }
       if(locale==="id"&&[390,768,1440].includes(width)&&theme==="light") {
         await page.screenshot({path:`.superpowers/sdd/2026-11-16-featured-comments-disclosure/${width}-${id}.png`});
       }

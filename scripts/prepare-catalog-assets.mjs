@@ -38,6 +38,7 @@ for (const entry of entries) {
     const source = sources[0];
     if (recipe.kind !== "photo" && (source.width < 960 || source.height < 600)) throw new Error(`Undersized source: ${source.path}`);
     image = sharp(safePath(source.path, "assets/masters/"));
+    if (recipe.rotate) image = image.rotate(recipe.rotate);
     if (recipe.kind === "crop") image = image.extract({ left: recipe.left, top: recipe.top, width: recipe.width, height: recipe.height });
     if (recipe.crop) image = image.extract(recipe.crop);
     image = image.resize(960, 600, { fit: "contain", background: recipe.background, withoutEnlargement: recipe.kind !== "photo" });

@@ -128,7 +128,7 @@
     "id": "featured-esp32-laser-door-alarm",
     "sourcePath": "assets/masters/project-screens/esp32-prototipe-meja.jpg",
     "sourceUrl": "https://raw.githubusercontent.com/MuhammadFaza-DU/esp32-laser-door-alarm/1959aac1a6948d0e27f3730ee278b97663e105f2/docs/assets/prototipe-meja.jpg",
-    "sourceRef": "Photograph of the bench prototype",
+    "sourceRef": "Bench prototype rotated 90 degrees counterclockwise; centered 16:9 crop on desktop, full 4:3 frame on phones",
     "sourceSha256": "04fd24a1515c0a2b4e7c0fa7e6f8e6e0b64f370ee54945610869c1ecadda0c3a",
     "kind": "photo",
     "license": "Photograph from the cited project documentation. Original artwork and trademarks retained.",
@@ -144,13 +144,13 @@
       {
         "path": "media/projects/esp32-laser-door-alarm/featured-catalog-tall.webp",
         "width": 900,
-        "height": 1200,
+        "height": 675,
         "sourcePath": "assets/masters/project-screens/esp32-prototipe-meja.jpg",
         "sourceSha256": "04fd24a1515c0a2b4e7c0fa7e6f8e6e0b64f370ee54945610869c1ecadda0c3a"
       }
     ],
-    "caption": "Photograph of the bench prototype",
-    "fit": "contain"
+    "caption": "Bench prototype rotated 90 degrees counterclockwise; centered 16:9 crop on desktop, full 4:3 frame on phones",
+    "fit": "cover"
   },
   {
     "id": "featured-gamein",

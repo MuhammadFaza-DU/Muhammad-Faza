@@ -173,7 +173,7 @@ async function featuredArt(selected) {
       ref:"Live public asset grid captured 2026-11-15, desktop 1600x900 and independently rendered narrow 600x1100; public browsing only",background:"#211b16",fit:"cover"},
     {id:"esp32-laser-door-alarm", file:"esp32-prototipe-meja.jpg",
       url:"https://raw.githubusercontent.com/MuhammadFaza-DU/esp32-laser-door-alarm/1959aac1a6948d0e27f3730ee278b97663e105f2/docs/assets/prototipe-meja.jpg",
-      ref:"Photograph of the bench prototype",background:"#30261e",fit:"contain",kind:"photo",homeOnly:true},
+      ref:"Bench prototype rotated 90 degrees counterclockwise; centered 16:9 crop on desktop, full 4:3 frame on phones",background:"#30261e",fit:"cover",kind:"photo",homeOnly:true},
     {id:"mariokan",file:"mariokan-level-3.jpg",
       url:"https://raw.githubusercontent.com/MuhammadFaza-DU/MarioKan/0d448a79cbaf731fef1834708d9ff2ce17d8aebe/docs/media/p3/level-3.jpg",
       ref:"Level 3 at 06:02 in the P3 recording; narrow layout also shows the team’s board setup",background:"#231d2a",fit:"contain",kind:"photo",homeOnly:true},
@@ -207,9 +207,10 @@ async function featuredArt(selected) {
           .composite(columns).png().toBuffer();
       }
       let secondarySource;
-      if(id==="esp32-laser-door-alarm" && variant==="wide"){
-        capture=await sharp(capture).extract({left:0,top:238,width:900,height:700})
-          .resize(1200,675,{fit:"contain",background}).png().toBuffer();
+      if(id==="esp32-laser-door-alarm"){
+        const photo=sharp(capture).rotate(270);
+        if(variant==="wide") photo.resize(1200,675,{fit:"cover"});
+        capture=await photo.png().toBuffer();
       } else if(id==="mariokan" && variant==="tall"){
         const setupPath="assets/masters/project-screens/mariokan-basys3.jpg";
         const setup=await readFile(path.join(root,setupPath));

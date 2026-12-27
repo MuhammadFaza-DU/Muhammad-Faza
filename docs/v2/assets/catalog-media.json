@@ -182,17 +182,18 @@
   {
     "id": "esp32-laser-door-alarm",
     "alt": {
-      "id": "ESP32 di samping breadboard dengan fotodioda, buzzer, dan tombol alarm.",
-      "en": "ESP32 beside a breadboard with the photodiode, buzzer, and alarm button."
+      "id": "ESP32 di bawah breadboard dengan fotodioda, buzzer, dan tombol alarm.",
+      "en": "ESP32 below a breadboard with the photodiode, buzzer, and alarm button."
     },
     "recipe": {
       "kind": "photo",
       "background": "#30261e",
+      "rotate": 270,
       "crop": {
-        "left": 55,
-        "top": 272,
-        "width": 824,
-        "height": 654
+        "left": 0,
+        "top": 75,
+        "width": 1200,
+        "height": 750
       }
     },
     "sources": [
@@ -210,19 +211,19 @@
         "path": "media/catalog/esp32-laser-door-alarm-320.webp",
         "width": 320,
         "height": 200,
-        "sha256": "bee820c8437c5b5a1bc29e4430895594fc0e8e169f84ee239b7c08f7b1b61ae5"
+        "sha256": "f8e582884953fb8f9145fb7fdbb182b6c2611adb506e70d24ebd5cb076485e3f"
       },
       {
         "path": "media/catalog/esp32-laser-door-alarm-640.webp",
         "width": 640,
         "height": 400,
-        "sha256": "398f4d4474af7eceae18bf7633a2af92bc66c50a65ca8b4e2d5761ee2a64ec00"
+        "sha256": "8cafec7f1582b748bfb11ed58a0e578815051fd9029596a77438352c3576b1b0"
       },
       {
         "path": "media/catalog/esp32-laser-door-alarm-960.webp",
         "width": 960,
         "height": 600,
-        "sha256": "bfa8f2853c95ebea477ffc8cc3c891cbd7721d5176b1caf6f86556af87feb12f"
+        "sha256": "ef8b048e5ee205970cb84fb118d25cd94478ee2b02e13220aaa3a1bdde821d04"
       }
     ]
   },

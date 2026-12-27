@@ -29,8 +29,8 @@
   },
   {
     "id":"esp32-laser-door-alarm",
-    "alt":{"id":"ESP32 di samping breadboard dengan fotodioda, buzzer, dan tombol alarm.","en":"ESP32 beside a breadboard with the photodiode, buzzer, and alarm button."},
-    "recipe":{"kind":"photo","background":"#30261e","crop":{"left":55,"top":272,"width":824,"height":654}},
+    "alt":{"id":"ESP32 di bawah breadboard dengan fotodioda, buzzer, dan tombol alarm.","en":"ESP32 below a breadboard with the photodiode, buzzer, and alarm button."},
+    "recipe":{"kind":"photo","background":"#30261e","rotate":270,"crop":{"left":0,"top":75,"width":1200,"height":750}},
     "sources":[{"path":"assets/masters/project-screens/esp32-prototipe-meja.jpg","reference":"https://raw.githubusercontent.com/MuhammadFaza-DU/esp32-laser-door-alarm/1959aac1a6948d0e27f3730ee278b97663e105f2/docs/assets/prototipe-meja.jpg","state":"Physical bench prototype"}]
   },
   {

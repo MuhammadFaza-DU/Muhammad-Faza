@@ -16,7 +16,9 @@ test("Home exposes five real featured projects in owner order with both localize
     assert.equal(item.outputs.length,2);
     assert.notEqual(item.outputs[0].path,item.outputs[1].path);
     assert.ok(item.outputs[0].width>item.outputs[0].height);
-    assert.ok(item.outputs[1].height>item.outputs[1].width);
+    const phone=item.outputs[1];
+    if(id==="esp32-laser-door-alarm") assert.equal(phone.width/phone.height,4/3);
+    else assert.ok(phone.height>phone.width);
   }
   for(const locale of ["id","en"])for(const id of ["capify","esp32-laser-door-alarm","mariokan"]){
     const html=readFileSync(new URL(`../../dist/${locale}/project/${id}/index.html`,import.meta.url),"utf8");
