@@ -47,7 +47,7 @@ test("identity graph associates the actual owner aliases and approved public pro
   assert.deepEqual(person.alternateName,["Faza","mfazaa"]);
   assert.equal(person.url,"https://mfazaa.my.id/");
   assert.ok(person.sameAs.includes("https://github.com/MuhammadFaza-DU"));
-  assert.ok(person.sameAs.includes("https://www.linkedin.com/in/m-faza-443479372"));
+  assert.ok(person.sameAs.includes("https://www.linkedin.com/in/mfazaadu"));
   assert.equal(person.sameAs.some(url=>url.startsWith("mailto:")),false);
   assert.equal("aggregateRating" in person,false);
 });
