@@ -58,9 +58,16 @@ test("Contact sentence spans preserve continuous reading order and inter-sentenc
   }
 });
 
+test("GameIn distinguishes drafts from the live catalog and arcade in both languages",()=>{
+  for(const locale of ["id","en"]){
+    const project=projects.find(item=>item.id==="gamein");
+    assert.match(projectDetails.gamein[locale].deliverable,/arcade/i);
+    assert.doesNotMatch(projectDetails.gamein[locale].deliverable,/artikel|articles/i);
+    assert.match(project.content[locale].development.join(" "),/draf|drafts/i);
+  }
+});
+
 test("localized Detail labels punctuate three-element lists consistently",()=>{
-  assert.equal(projectDetails.gamein.id.deliverable,"Katalog, arcade, & artikel");
-  assert.equal(projectDetails.gamein.en.deliverable,"Catalog, arcade, & articles");
   assert.equal(projectDetails["mini-notepad"].id.highlights[1].title,"Undo, redo, & tab");
   assert.equal(projectDetails["mini-notepad"].en.highlights[1].title,"Undo, redo, & tabs");
 });

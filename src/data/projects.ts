@@ -2,11 +2,12 @@ import type { Category, ProjectRecord } from "./types.ts";
 
 interface Entry {
   id: string; slug?: string; title: string; category: Category; tags: string[];
-  repo?: string; live?: { kind: "demo" | "landing"; url: string };
+  repo?: string; live?: { kind: "demo" | "landing"; url: string; enUrl?: string };
   summary: [string, string]; status: [string, string];
   detail: [string, string]; development: [string, string];
   runtimeEvidence?: ProjectRecord["evidence"];
   evidenceRef?: string;
+  inspectedAt?: string;
   englishTitle?: string;
   sourceRef?: string;
   firstPublished?: NonNullable<ProjectRecord["firstPublished"]>;
@@ -15,20 +16,22 @@ interface Entry {
 const entries: Entry[] = [
   {
     id: "tazk", title: "Tazk", category: "app", tags: ["Flutter", "Dart", "Riverpod", "SQLite"],
-    repo: "Tazk-Android-App", live: { kind: "landing", url: "https://tazk-manager-mfdu.vercel.app" },
-    summary: ["Tugas, kebiasaan, dan sesi fokus dalam aplikasi Android offline-first.", "Tasks, habits, and focus sessions in an offline-first Android app."],
-    status: ["APK v2.0 tersedia", "v2.0 APK available"],
-    detail: ["Tazk menggabungkan pengelolaan tugas, kebiasaan, dan timer fokus tanpa mengharuskan akun atau koneksi internet.", "Tazk brings tasks, habits, and a focus timer together without requiring an account or an internet connection."],
-    development: ["README, manifest, dan log rilis mencatat versi 2.0. Screenshot repo disebut berasal dari rilis tersebut. Pengujian pada perangkat belum diulang saat menyiapkan portfolio ini.", "The README, manifest, and release log record version 2.0. Repository screenshots are attributed to that release. Device testing has not been repeated while preparing this portfolio."],
+    repo: "Tazk-Android-App", live: { kind: "landing", url: "https://tazk-manager-mfdu.vercel.app", enUrl: "https://tazk-manager-mfdu.vercel.app/en/" },
+    evidenceRef: "6cfb758a06da7d206dc4b94bf828459d57ade273", inspectedAt: "2026-12-29",
+    summary: ["Atur tugas, bangun kebiasaan, dan catat pengeluaran di Android tanpa koneksi internet.", "Plan tasks, build habits, and track spending offline on Android."],
+    status: ["APK v2.7.1 tersedia", "v2.7.1 APK available"],
+    detail: ["Tazk menyatukan agenda harian, timer Pomodoro, dan catatan keuangan dalam satu aplikasi Android tanpa akun.", "Tazk combines a daily planner, a Pomodoro timer, and a spending tracker in one Android app. No account required."],
+    development: ["Gambar dari dokumentasi Tazk 2.7.1 memakai data contoh. Versi ini sudah melalui pengujian otomatis. Pengujian di HP untuk versi ini masih menunggu konfirmasi.", "The screenshots show sample data from the Tazk 2.7.1 documentation. Automated tests cover this release. Testing on a physical phone is still pending."],
   },
   {
     id: "gamein", title: "GameIn", category: "web", tags: ["Astro", "TypeScript", "Tailwind CSS"],
-    repo: "gamein", live: { kind: "demo", url: "https://gamein-8cq.pages.dev" },
+    repo: "gamein", live: { kind: "demo", url: "https://gamein-8cq.pages.dev/id/", enUrl: "https://gamein-8cq.pages.dev/en/" },
     firstPublished: { date: "2026-10-20", sourceUrl: "https://efb9405c.gamein-8cq.pages.dev" },
-    summary: ["Katalog game dengan mini-game original dan artikel dalam situs statis.", "A static game catalog with original mini-games and articles."],
+    evidenceRef: "e0fc4103f98c3d165edf457a9512b5aff7ac26e3", inspectedAt: "2026-12-29",
+    summary: ["Jelajahi 1.496 game dari delapan dekade atau mainkan tiga mini-game langsung di browser.", "Explore 1,496 games across eight decades or play three mini-games in your browser."],
     status: ["Situs publik", "Public site"],
-    detail: ["GameIn menyusun katalog game, artikel, dan mini-game dalam satu situs berbasis Astro.", "GameIn brings a game catalog, articles, and mini-games together in an Astro-based site."],
-    development: ["Struktur dan teknologi situs merujuk pada README serta manifest. Statistik dan hasil tes yang dicantumkan repo belum diverifikasi melalui pengukuran independen.", "The site's structure and technologies are documented in its README and manifest. Repository statistics and test results have not been independently verified."],
+    detail: ["GameIn menghubungkan game dari berbagai era lewat koleksi dan rekomendasi dalam katalog dua bahasa.", "GameIn connects games across eras through collections and recommendations in a bilingual catalog."],
+    development: ["Katalog publik memuat 1.496 game. Enam tulisan berbahasa Indonesia di bagian Baca masih berupa draf. Halaman detail mencantumkan sumber ringkasan jika tersedia.", "The public catalog lists 1,496 games. The six Indonesian articles in the Read section are still drafts. Game pages credit the sources of available summaries."],
   },
   {
     id: "stackcrate", title: "StackCrate", category: "web", tags: ["Next.js", "TypeScript", "Supabase", "Cloudflare R2"],
@@ -139,11 +142,11 @@ export const projects: ProjectRecord[] = entries.map((entry) => {
     id: entry.id, slug: entry.slug ?? entry.id, category: entry.category,
     tags: entry.tags, thumbnailId: entry.id, firstPublished: entry.firstPublished ?? null,
     links: [
-      ...(entry.live ? [{ kind: entry.live.kind, url: entry.live.url }] : []),
+      ...(entry.live ? [entry.live] : []),
       ...(entry.repo ? [{ kind: "source" as const, url: sourceUrl }] : []),
     ],
     evidence: [...(entry.runtimeEvidence??[]),{
-      sourceUrl: entry.evidenceRef ? `${source}/tree/${entry.evidenceRef}` : sourceUrl, checkedAt: entry.sourceRef ? "2026-12-04" : entry.evidenceRef ? "2026-11-30" : "2026-11-14", kind: "source-inspected",
+      sourceUrl: entry.evidenceRef ? `${source}/tree/${entry.evidenceRef}` : sourceUrl, checkedAt: entry.inspectedAt ?? (entry.sourceRef ? "2026-12-04" : entry.evidenceRef ? "2026-11-30" : "2026-11-14"), kind: "source-inspected",
       scope: entry.repo ? "README/manifests/source inspected; not a complete runtime test." : "Public demo page/icon availability only; no repository or backend verification.",
     }],
     content: { id: content(0), en: content(1) },

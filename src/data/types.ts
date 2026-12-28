@@ -24,7 +24,7 @@ export interface ProjectRecord {
   slug: string;
   category: Category;
   tags: string[];
-  links: { kind: "landing" | "demo" | "source" | "download"; url: string; label?: Localized<string> }[];
+  links: { kind: "landing" | "demo" | "source" | "download"; url: string; enUrl?: string; label?: Localized<string> }[];
   firstPublished: { date: string; sourceUrl: string } | null;
   evidence: {
     sourceUrl: string;

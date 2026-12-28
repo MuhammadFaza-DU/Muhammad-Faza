@@ -17,45 +17,48 @@ interface DetailEntry {
   highlights:{title:Pair<string>;body:Pair<string>}[];
   implementation:Pair<string>;
   mediaCaption:Pair<string>;
-  sources:{label:Pair<string>;url:string}[];
+  sources:{label:Pair<string>;url:string;enUrl?:string}[];
 }
 const readme=(repo:string,ref:string)=>`https://github.com/MuhammadFaza-DU/${repo}/blob/${ref}/README.md`;
 const entries:DetailEntry[]=[
   {
     id:"tazk",deliverable:["Aplikasi Android","Android application"],
     overview:[
-      ["Tazk menyatukan tugas harian, kebiasaan, dan sesi fokus dalam satu aplikasi Android. Pengguna dapat melihat agenda hari ini, menyelesaikan tugas, mencatat kebiasaan, lalu menjalankan Pomodoro tanpa berpindah aplikasi.",
-        "Data disimpan dalam SQLite di perangkat, tanpa kewajiban membuat akun. Kalender dan statistik membantu membaca aktivitas yang sudah tercatat, sementara pengingat dan widget membawa sebagian fungsi aplikasi ke luar layar utamanya."],
-      ["Tazk combines daily tasks, habits, and focus sessions in one Android app. Users can check today's agenda, finish tasks, log habits, and start a Pomodoro without switching applications.",
-        "Data lives in SQLite on the device, with no account required. A calendar and statistics make recorded activity easier to review, while reminders and home-screen widgets bring parts of the workflow outside the main app."],
+      ["Di Tazk, pengguna bisa melihat tugas hari ini, memilih kebiasaan seperti membaca buku, lalu memulai sesi fokus selama 25 menit. Kalender dan statistik menunjukkan kapan kebiasaan itu dijalankan dan berapa lama waktu yang dipakai untuk fokus.",
+        "Setelah makan siang, pengguna bisa langsung mencatat pengeluaran dari widget di layar utama HP. Seluruh catatan tersimpan di perangkat dan bisa diakses tanpa akun atau koneksi internet."],
+      ["Tazk opens with today’s tasks and habits. Pick a habit such as reading, start a 25-minute focus session, and review your progress in the calendar and statistics.",
+        "After lunch, you can log the cost of your meal from a home screen widget. Your plans and financial records stay on your phone and work offline without an account."],
     ],
     highlights:[
       {title:["Tugas & kebiasaan","Tasks & habits"],body:["Tugas memiliki prioritas, jadwal, dan subtugas. Kebiasaan memakai jadwal serta catatan per tanggal agar tampilan hari ini dan kalender merujuk data yang sama.","Tasks have priorities, schedules, and subtasks. Habits use schedules and per-date logs so the today and calendar views refer to the same records."]},
       {title:["Fokus & progres","Focus & progress"],body:["Timer fokus dapat berjalan mandiri atau terhubung dengan kebiasaan. Statistik merangkum penyelesaian, waktu fokus, XP, dan pola kebiasaan.","The focus timer can run on its own or link to a habit. Statistics summarize completion, focus time, XP, and habit patterns."]},
-      {title:["Data tetap di perangkat","On-device data"],body:["Ekspor/impor JSON menyediakan jalur cadangan data dengan checksum. Pengecekan versi dilakukan manual dari pengaturan, bukan polling latar belakang.","JSON export/import provides a backup path with a checksum. Update checks are started manually from Settings rather than background polling."]},
+      {title:["Catatan keuangan","Money"],body:["Catat pemasukan dan pengeluaran dalam rupiah, buat kategori sendiri, dan telusuri transaksi lintas bulan. Rekap bulanan dan grafik enam bulan membantu membandingkan pengeluaran.","Record income and expenses in rupiah, create categories, and search transactions across months. Compare spending with a monthly recap and a six-month chart."]},
+      {title:["Cadangan data","Backups"],body:["Pengguna bisa mengekspor data ke berkas JSON dan memulihkannya saat pindah HP. Tazk memeriksa checksum saat mengimpor cadangan.","Export a JSON backup to move your records to another phone. Tazk checks the file’s checksum on import."]},
     ],
-    implementation:["Flutter dan Riverpod menangani antarmuka serta state aplikasi. Drift menjadi lapisan akses SQLite, sementara integrasi Android memakai Kotlin dan RemoteViews untuk widget. Fitur dipisahkan ke area tugas, kebiasaan, kalender, fokus, statistik, dan pengaturan.",
-      "Flutter and Riverpod handle the interface and application state. Drift provides access to SQLite, while the Android integration uses Kotlin and RemoteViews for widgets. Features are organized into tasks, habits, calendar, focus, statistics, and settings."],
-    mediaCaption:["Screenshot aplikasi dari dokumentasi repo: Home, Pomodoro, dan statistik. Bukan capture perangkat baru untuk portfolio ini.","Application screenshots from repository documentation: Home, Pomodoro, and statistics. Not newly captured on a device for this portfolio."],
-    sources:[{label:["README aplikasi","Application README"],url:readme("Tazk-Android-App","bf2788fe0a7c7f53525361084ecd4a70143f25ec")}],
+    implementation:["Flutter menampilkan antarmuka dalam bahasa Indonesia dan Inggris. Riverpod mengelola state, sedangkan Drift mengatur akses ke SQLite dan migrasi data saat aplikasi diperbarui. Widget Android menggunakan Kotlin dan RemoteViews.",
+      "Flutter renders the interface in English and Indonesian. Riverpod manages application state, and Drift handles SQLite queries and data migrations between releases. The Android widgets use Kotlin and RemoteViews."],
+    mediaCaption:["Layar Home, Pomodoro, dan Money dari dokumentasi Tazk 2.7.1 dengan data contoh.","Home, Pomodoro, and Money with sample data from the Tazk 2.7.1 documentation."],
+    sources:[{label:["README aplikasi","Application README"],url:readme("Tazk-Android-App","main")},
+      {label:["Rilis Tazk 2.7.1","Tazk 2.7.1 release"],url:"https://github.com/MuhammadFaza-DU/Tazk-Android-App/releases/tag/stable-2026-12-28-v4"}],
   },
   {
-    id:"gamein",deliverable:["Katalog, arcade, & artikel","Catalog, arcade, & articles"],
+    id:"gamein",deliverable:["Katalog dua bahasa dan arcade","Bilingual catalog and arcade"],
     overview:[
-      ["GameIn menyediakan katalog game, mini-game browser, dan artikel terkait. Pengunjung dapat mencari game atau menjelajahi koleksi berdasarkan dekade, genre, dan platform.",
-        "Setiap game memiliki halaman detail dengan informasi dan sumbernya. Bagian arcade memuat Snake, Breakout, dan Memory Match, sedangkan artikel menaut kembali ke game terkait sehingga penjelajahan tidak berhenti pada daftar judul."],
-      ["GameIn offers a game catalog, browser mini-games, and related articles. Visitors can search for games or browse collections by decade, genre, and platform.",
-        "Each game has a detail page with information and sources. The arcade includes Snake, Breakout, and Memory Match, while articles link back to relevant games so exploration goes beyond a list of titles."],
+      ["Seperti apa permainan tenis di layar osiloskop pada 1958? GameIn membuka penjelajahan lewat Tennis for Two. Pilih dekade lain untuk melihat game yang mewakili masa itu, lalu buka koleksi lengkapnya.",
+        "Katalog tersedia dalam bahasa Indonesia dan Inggris. Pengunjung bisa menelusuri rekomendasi lintas era atau beralih ke bagian Main untuk mencoba Snake, Breakout, dan Memory Match tanpa akun."],
+      ["What did it look like to play tennis on an oscilloscope in 1958? GameIn starts with Tennis for Two. Pick another decade to see a game from that era, then open the full collection.",
+        "You can browse in English or Indonesian, follow recommendations across eras, or head to Play for a round of Snake, Breakout, or Memory Match without signing in."],
     ],
     highlights:[
-      {title:["Jelajah lintas era","Explore across eras"],body:["Pencarian dan koleksi memberi beberapa jalur masuk ke katalog. Halaman detail memisahkan ringkasan, fakta game, dan atribusi sumber.","Search and collections provide several routes into the catalog. Detail pages separate the summary, game facts, and source attribution."]},
+      {title:["Dari dekade ke koleksi","From a decade to a collection"],body:["Pilih dekade 1990-an untuk melihat 227 game. Persempit hasil berdasarkan genre atau platform. Filter tetap aktif saat berganti bahasa.","Choose the 1990s to browse 227 games. Narrow the results by genre or platform and keep those filters when switching languages."]},
       {title:["Arcade di browser","Browser arcade"],body:["Mini-game menggunakan Canvas 2D dan Web Audio. Aturan permainan dipisahkan dari input serta rendering agar logikanya dapat diuji tanpa DOM.","The mini-games use Canvas 2D and Web Audio. Game rules are separated from input and rendering so their logic can be tested without the DOM."]},
-      {title:["Konten saling terhubung","Connected content"],body:["Artikel merujuk record katalog, sementara sumber teks dan artwork tetap dicatat terpisah dari lisensi kode situs.","Articles refer to catalog records, while text and artwork sources are recorded separately from the site's code license."]},
+      {title:["Mekanisme permainan","Game mechanics"],body:["Di Memory Match, dua kartu yang tidak cocok meninggalkan bayangan simbol yang memudar selama tujuh detik. Pemain bisa memanfaatkan petunjuk singkat itu untuk mencari pasangan berikutnya.","In Memory Match, a mismatched pair leaves a faint outline of each symbol for seven seconds. Players can use that brief clue to find the next pair."]},
     ],
-    implementation:["Astro menghasilkan halaman statis dari data katalog dan konten, dengan TypeScript untuk logika serta Tailwind CSS untuk styling. Situs dilayani melalui Cloudflare Pages tanpa backend akun; JavaScript dipakai pada interaksi yang membutuhkannya, termasuk arcade.",
-      "Astro generates static pages from catalog data and content, with TypeScript for logic and Tailwind CSS for styling. Cloudflare Pages serves the site without an account backend; JavaScript powers interactions that need it, including the arcade."],
-    mediaCaption:["Capture asli katalog GameIn yang berjalan, termasuk pencarian, filter, dan daftar game. Artwork game tetap milik pemegang haknya.","A genuine capture of the running GameIn catalog, including search, filters, and game listings. Game artwork belongs to its respective rights holders."],
-    sources:[{label:["README GameIn","GameIn README"],url:readme("gamein","6bb116f5bd6ed4cb59b73a57ab39b372f52fd6e3")}],
+    implementation:["Astro menghasilkan halaman statis untuk setiap game dalam dua bahasa. Cloudflare Pages menyajikan halaman tersebut. Pencarian, filter, dan permainan berjalan di browser dengan kode yang ditulis dalam TypeScript. Antarmuka menggunakan Tailwind CSS.",
+      "Astro builds a static page for each game in both languages. Cloudflare Pages serves the site. Search, filters, and games run in the browser with code written in TypeScript. Tailwind CSS styles the interface."],
+    mediaCaption:["Beranda GameIn menampilkan Tennis for Two pada dekade 1950-an. Hak atas gambar tetap milik pemiliknya.","The GameIn homepage showing Tennis for Two in the 1950s. Image rights remain with their owners."],
+    sources:[{label:["README GameIn","GameIn README"],url:readme("gamein","master")},
+      {label:["Metodologi katalog","Catalog methodology"],url:"https://gamein-8cq.pages.dev/id/tentang/#metodologi",enUrl:"https://gamein-8cq.pages.dev/en/tentang/#metodologi"}],
   },
   {
     id:"stackcrate",deliverable:["Katalog aset audio & video","Audio & video asset catalog"],
@@ -260,7 +263,7 @@ export const projectDetails:Record<string,Localized<DetailContent>>=Object.fromE
     deliverable:entry.deliverable[index],overview:entry.overview[index],
     highlights:entry.highlights.map(item=>({title:item.title[index],body:item.body[index]})),
     implementation:entry.implementation[index],mediaCaption:entry.mediaCaption[index],
-    sources:entry.sources.map(source=>({label:source.label[index],url:source.url})),
+    sources:entry.sources.map(source=>({label:source.label[index],url:index===1 ? source.enUrl ?? source.url : source.url})),
   });
   return [entry.id,{id:localize(0),en:localize(1)}];
 }));

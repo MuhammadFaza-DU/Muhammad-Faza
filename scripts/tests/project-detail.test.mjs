@@ -14,9 +14,22 @@ test("each localized Detail has real prominent media, structured content and nat
     assert.equal((html.match(/<h1\b/g)||[]).length,1);
     for(const section of ["detail-about","detail-features","detail-implementation","detail-materials"])assert.ok(html.includes(`id="${section}"`),`${project.id}: ${section}`);
     assert.match(html,/data-catalog-back/);
-    for(const link of project.links)assert.ok(html.includes(`href="${link.url}"`),`${project.id} lost ${link.kind}`);
+    for(const link of project.links){
+      const target=locale==="en" ? link.enUrl ?? link.url : link.url;
+      assert.ok(html.includes(`href="${target}"`),`${project.id} lost ${link.kind}`);
+    }
     assert.ok(html.includes('data-detail-media-error hidden'),"Image failures need a reserved explanation");
     assert.doesNotMatch(html,/<figcaption\b|class="detail-full-image"/,"The preview must not repeat its explanatory footer or full-image action");
+  }
+});
+
+test("Tazk and GameIn open their sites in the visitor's language",()=>{
+  for(const locale of ["id","en"]){
+    const detail=id=>readFileSync(new URL(`../../dist/${locale}/project/${id}/index.html`,import.meta.url),"utf8");
+    const app=detail("tazk"), game=detail("gamein");
+    assert.ok(app.includes(`href="https://tazk-manager-mfdu.vercel.app${locale==="en"?"/en/":""}"`),locale+" download page");
+    assert.ok(game.includes(`href="https://gamein-8cq.pages.dev/${locale}/"`),locale+" decade explorer");
+    assert.ok(game.includes(`href="https://gamein-8cq.pages.dev/${locale}/tentang/#metodologi"`),locale+" methodology");
   }
 });
 

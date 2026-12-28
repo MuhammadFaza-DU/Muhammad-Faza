@@ -35,9 +35,17 @@ for (const [slug, name, subject] of previews) {
     assert.equal(meta.get("og:image:type"), "image/jpeg");
     assert.equal(meta.get("og:image:width"), String(width));
     assert.equal(meta.get("og:image:height"), String(height));
-    const source = `public/media/catalog/${slug}-960.webp`;
-    const [actual, expected] = await Promise.all([file,source].map(image =>
-      sharp(image).resize(64,40).raw().toBuffer()));
+    const app = slug === "tazk";
+    if (app) {
+      assert.deepEqual([width,height],[1200,627]);
+      assert.match(meta.get("og:description"), /expenses|spending/);
+      assert.match(meta.get("og:image:alt"), /money/i);
+    }
+    const source = app ? sharp("public/media/projects/tazk/featured-catalog-wide.webp")
+      .resize(1200,627,{fit:"contain",background:"#f4f1ea"}) : sharp(`public/media/catalog/${slug}-960.webp`);
+    const expected = await source.removeAlpha().raw().toBuffer();
+    const actual = await sharp(file).raw().toBuffer();
+    assert.equal(actual.length,expected.length);
     const error = actual.reduce((sum,v,i) => sum + Math.abs(v-expected[i]),0);
     assert.ok(error / actual.length < 3, "preview does not match the catalog photo");
   });

@@ -69,11 +69,11 @@ test("featured images use traceable captured screens rather than logo compositio
   }
 });
 
-test("Selected work uses populated catalog views with independently framed narrow captures", async()=>{
+test("Selected work preserves the GameIn era view and independent narrow captures", async()=>{
   const media=JSON.parse(readFileSync(new URL("../../docs/v2/assets/featured-media.json",import.meta.url),"utf8"));
   for(const id of ["gamein","stackcrate"]) {
     const item=media.find(item=>item.id===id);
-    assert.equal(item.view,"catalog",`${id} must no longer use the old hero capture`);
+    assert.equal(item.view,id==="gamein"?"decades":"catalog");
     assert.deepEqual(item.outputs.map(output=>[output.width,output.height]),[[1600,900],[600,1100]]);
     assert.notEqual(item.outputs[0].sourcePath,item.outputs[1].sourcePath,"Phone must not be a blind crop of the desktop screenshot");
     for(const output of item.outputs) {
@@ -83,10 +83,17 @@ test("Selected work uses populated catalog views with independently framed narro
     }
   }
   const gamein=media.find(item=>item.id==="gamein");
-  assert.match(gamein.sourceUrl,/\/id\/katalog\/$/);
+  assert.equal(gamein.sourceUrl,"https://gamein-8cq.pages.dev/en/");
+});
+
+test("Tazk shows Money alongside two complete screens without overlapping or unequal gaps",async()=>{
+  const media=JSON.parse(readFileSync(new URL("../../docs/v2/assets/featured-media.json",import.meta.url),"utf8"));
   const tazk=media.find(item=>item.id==="tazk");
   const frames=tazk.outputs[0].screenFrames;
   assert.equal(frames?.length,3,"All three complete screens must be placed in the desktop preview");
+  assert.deepEqual(frames.map(f=>f.path.split("/").at(-1)),["tazk-home.webp","tazk-pomodoro.webp","tazk-money.webp"]);
+  assert.ok(Math.abs(frames[0].left-(1600-frames[2].left-frames[2].width))<=1);
+  for(let i=1;i<frames.length;i++)assert.equal(frames[i].left-frames[i-1].left-frames[i-1].width,24);
   for(const frame of frames) {
     const source=await sharp(readFileSync(new URL(`../../${frame.path}`,import.meta.url))).metadata();
     assert.ok(Math.abs(frame.width/frame.height-source.width/source.height)<.002,"App screens must not be stretched or cropped");

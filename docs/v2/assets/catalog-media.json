@@ -2,37 +2,37 @@
   {
     "id": "tazk",
     "alt": {
-      "id": "Tiga layar aplikasi Tazk: tugas, timer fokus, dan statistik.",
-      "en": "Three Tazk app screens: tasks, focus timer, and statistics."
+      "id": "Tazk menampilkan agenda hari ini, timer Pomodoro, dan catatan keuangan dengan data contoh.",
+      "en": "Tazk’s Home, Pomodoro, and Money screens with sample tasks and transactions."
     },
     "recipe": {
       "kind": "screens",
-      "background": "#f4f2e8"
+      "background": "#f4f1ea"
     },
     "sources": [
       {
         "path": "assets/masters/project-screens/tazk-home.webp",
-        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/home.webp",
-        "state": "Repository screenshot, not a new device capture",
-        "sha256": "a1ec14e95a9176b8fc22da2cd170dcd5132d40ec5ace3dbd8c58936e456ac628",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/home.webp",
+        "state": "Tazk 2.7.1 repository screenshot with sample data",
+        "sha256": "f2806f84a3f9d36021238e4c72ec6da45041b1ae18589bed7df6eaecbc4e74f5",
         "width": 460,
-        "height": 946
+        "height": 970
       },
       {
         "path": "assets/masters/project-screens/tazk-pomodoro.webp",
-        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/pomodoro.webp",
-        "state": "Repository screenshot, not a new device capture",
-        "sha256": "056db294a428aee2417ee483042bf351378dae5916427382c3f36daeb59f60d5",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/pomodoro.webp",
+        "state": "Tazk 2.7.1 repository screenshot with sample data",
+        "sha256": "792bc508cd88e7b549855d8178759a039b15905578d3327c19c61e9966aaf129",
         "width": 460,
-        "height": 946
+        "height": 970
       },
       {
-        "path": "assets/masters/project-screens/tazk-stats.webp",
-        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/stats.webp",
-        "state": "Repository screenshot, not a new device capture",
-        "sha256": "c7b218cdc34daf719684ef683e0b8fe1c0f35d4ea99efdc814335bcd2b2274b3",
+        "path": "assets/masters/project-screens/tazk-money.webp",
+        "reference": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/money.webp",
+        "state": "Tazk 2.7.1 repository screenshot with sample data",
+        "sha256": "7361bccf20122bf259b4f637718da0194c4e0426b707b8e5ae4fadb087b390a1",
         "width": 460,
-        "height": 946
+        "height": 970
       }
     ],
     "outputs": [
@@ -40,27 +40,27 @@
         "path": "media/catalog/tazk-320.webp",
         "width": 320,
         "height": 200,
-        "sha256": "33da7a03dc05afde8a237fb3b93f6d9ffa72050e53ea8d05d56d4f0236df2f03"
+        "sha256": "e6e12c311625b233253b0e74c602dc45469735a8f2510e1785998c4ddbc929cf"
       },
       {
         "path": "media/catalog/tazk-640.webp",
         "width": 640,
         "height": 400,
-        "sha256": "bd8d3f85baf2bf56f43cd8edcf88f67834ece7b433eaf46b14a55a66535f93fd"
+        "sha256": "5025f4ea63bb04aed9c4c1c9f0400b3dbabf67c48663e63262e65c09287892b1"
       },
       {
         "path": "media/catalog/tazk-960.webp",
         "width": 960,
         "height": 600,
-        "sha256": "73ef0a112d8661653656b01455c10da2fba38891958f947c39a5cbac9d55fa68"
+        "sha256": "dbeda75a6d5f591ed3c101d0692a1e1a87e9316312d24d42b68b55000c092bff"
       }
     ]
   },
   {
     "id": "gamein",
     "alt": {
-      "id": "Katalog GameIn dengan pencarian, filter, dan daftar game asli.",
-      "en": "GameIn catalog with search, filters, and its actual game listing."
+      "id": "Pemilih dekade GameIn menampilkan Tennis for Two tahun 1958 dan foto osiloskopnya.",
+      "en": "GameIn’s decade explorer showing Tennis for Two (1958) and its oscilloscope."
     },
     "recipe": {
       "kind": "contain",
@@ -68,10 +68,10 @@
     },
     "sources": [
       {
-        "path": "assets/masters/catalog/gamein-catalog.png",
-        "reference": "https://gamein-8cq.pages.dev/id/katalog/",
-        "state": "Public catalog, 1280x800, scroll0, fonts and visible images ready, 2026-11-15",
-        "sha256": "45719514523e92f9da0f155d9411995ca95f0a24bd74fdc94136a7ba9f8b9fee",
+        "path": "assets/masters/catalog/gamein-era.png",
+        "reference": "https://gamein-8cq.pages.dev/en/",
+        "state": "Live English decade explorer, 1950s selected, 1280x800, 2026-12-29",
+        "sha256": "4bf511669d4d59c8aa5cff6d1f8b6b8533398e65584c52766bfcf6010d2d3094",
         "width": 1280,
         "height": 800
       }
@@ -81,19 +81,19 @@
         "path": "media/catalog/gamein-320.webp",
         "width": 320,
         "height": 200,
-        "sha256": "f52791345bf97065d9416c8acba8f21455b7fdd6fba5072b28068c6cf5b6c1ec"
+        "sha256": "dbc8d66c867012ba336ea3406700d79660d89ddf2eea2854dcb28a73a756cb79"
       },
       {
         "path": "media/catalog/gamein-640.webp",
         "width": 640,
         "height": 400,
-        "sha256": "6d0e256efcd1a96de848f969214dd23bff53c4f528f40b610b6a6996bf799930"
+        "sha256": "82f3c0d9e53b3f6ee695ecffc207bb8d1112a86d8c67836112596f3d850c7e00"
       },
       {
         "path": "media/catalog/gamein-960.webp",
         "width": 960,
         "height": 600,
-        "sha256": "f22c4a7567f8daccaa42a3e73656e6f70009e671dd86df473ec506e61c65ad08"
+        "sha256": "30c09a546e60ed72bd1643924997f11f2e0e880f784d9759ffb82e9d4a1e9163"
       }
     ]
   },

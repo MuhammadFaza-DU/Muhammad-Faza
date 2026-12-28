@@ -154,10 +154,10 @@
   },
   {
     "id": "featured-gamein",
-    "sourcePath": "assets/masters/project-screens/gamein-catalog-wide.png",
-    "sourceUrl": "https://gamein-8cq.pages.dev/id/katalog/",
-    "sourceRef": "Live public catalog captured 2026-11-15, desktop 1600x900 and independently rendered narrow 600x1100; no UI fabrication",
-    "sourceSha256": "c50ba56dfb793cb94a2a4a050ea6e6085d80ac76bbe99a9ce2b226d9a0528e32",
+    "sourcePath": "assets/masters/project-screens/gamein-era-wide.png",
+    "sourceUrl": "https://gamein-8cq.pages.dev/en/",
+    "sourceRef": "Live English decade explorer, Tennis for Two (1958), captured 2026-12-29 at 1600x900 and independently at 600x1100",
+    "sourceSha256": "86fac6f73f537435e89542f5213cecdf7d641e56f2a6c3d85f8a91877a38112f",
     "kind": "screenshot",
     "license": "Actual project UI; underlying product artwork and trademarks retained.",
     "review": "prepared; visual integration pending",
@@ -166,18 +166,18 @@
         "path": "media/projects/gamein/featured-catalog-wide.webp",
         "width": 1600,
         "height": 900,
-        "sourcePath": "assets/masters/project-screens/gamein-catalog-wide.png",
-        "sourceSha256": "c50ba56dfb793cb94a2a4a050ea6e6085d80ac76bbe99a9ce2b226d9a0528e32"
+        "sourcePath": "assets/masters/project-screens/gamein-era-wide.png",
+        "sourceSha256": "86fac6f73f537435e89542f5213cecdf7d641e56f2a6c3d85f8a91877a38112f"
       },
       {
         "path": "media/projects/gamein/featured-catalog-tall.webp",
         "width": 600,
         "height": 1100,
-        "sourcePath": "assets/masters/project-screens/gamein-catalog-tall.png",
-        "sourceSha256": "af5e363f94ffc3d48107683598e65aca4320c3555e7904eed934d2c7c1ee9dd0"
+        "sourcePath": "assets/masters/project-screens/gamein-era-tall.png",
+        "sourceSha256": "26b618881b3945cbaaebbb6382150c2c57a74cf371a423ce2ddf04deeefbaba2"
       }
     ],
-    "caption": "Live public catalog captured 2026-11-15, desktop 1600x900 and independently rendered narrow 600x1100; no UI fabrication",
+    "caption": "Live English decade explorer, Tennis for Two (1958), captured 2026-12-29 at 1600x900 and independently at 600x1100",
     "fit": "cover"
   },
   {
@@ -244,9 +244,9 @@
   {
     "id": "featured-tazk",
     "sourcePath": "assets/masters/project-screens/tazk-home.webp",
-    "sourceUrl": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/home.webp",
-    "sourceRef": "Repository app screenshot pinned to f7d2997; not recaptured on a local device",
-    "sourceSha256": "a1ec14e95a9176b8fc22da2cd170dcd5132d40ec5ace3dbd8c58936e456ac628",
+    "sourceUrl": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/home.webp",
+    "sourceRef": "Tazk 2.7.1 sample data screens from repository revision 6cfb758a, light theme, English",
+    "sourceSha256": "f2806f84a3f9d36021238e4c72ec6da45041b1ae18589bed7df6eaecbc4e74f5",
     "kind": "screenshot",
     "license": "Actual project UI; underlying product artwork and trademarks retained.",
     "review": "prepared; visual integration pending",
@@ -256,32 +256,32 @@
         "width": 1600,
         "height": 900,
         "sourcePath": "assets/masters/project-screens/tazk-home.webp",
-        "sourceSha256": "a1ec14e95a9176b8fc22da2cd170dcd5132d40ec5ace3dbd8c58936e456ac628",
+        "sourceSha256": "f2806f84a3f9d36021238e4c72ec6da45041b1ae18589bed7df6eaecbc4e74f5",
         "sourcePaths": [
           "assets/masters/project-screens/tazk-home.webp",
           "assets/masters/project-screens/tazk-pomodoro.webp",
-          "assets/masters/project-screens/tazk-stats.webp"
+          "assets/masters/project-screens/tazk-money.webp"
         ],
         "screenFrames": [
           {
             "path": "assets/masters/project-screens/tazk-home.webp",
-            "left": 137,
+            "left": 154,
             "top": 12,
-            "width": 426,
+            "width": 415,
             "height": 876
           },
           {
             "path": "assets/masters/project-screens/tazk-pomodoro.webp",
-            "left": 587,
+            "left": 593,
             "top": 12,
-            "width": 426,
+            "width": 415,
             "height": 876
           },
           {
-            "path": "assets/masters/project-screens/tazk-stats.webp",
-            "left": 1037,
+            "path": "assets/masters/project-screens/tazk-money.webp",
+            "left": 1032,
             "top": 12,
-            "width": 426,
+            "width": 415,
             "height": 876
           }
         ],
@@ -290,28 +290,28 @@
       {
         "path": "media/projects/tazk/featured-catalog-tall.webp",
         "width": 460,
-        "height": 946,
+        "height": 970,
         "sourcePath": "assets/masters/project-screens/tazk-home.webp",
-        "sourceSha256": "a1ec14e95a9176b8fc22da2cd170dcd5132d40ec5ace3dbd8c58936e456ac628"
+        "sourceSha256": "f2806f84a3f9d36021238e4c72ec6da45041b1ae18589bed7df6eaecbc4e74f5"
       }
     ],
-    "caption": "Repository app screenshot pinned to f7d2997; not recaptured on a local device",
+    "caption": "Tazk 2.7.1 sample data screens from repository revision 6cfb758a, light theme, English",
     "fit": "contain",
     "sources": [
       {
         "path": "assets/masters/project-screens/tazk-home.webp",
-        "sha256": "a1ec14e95a9176b8fc22da2cd170dcd5132d40ec5ace3dbd8c58936e456ac628",
-        "url": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/home.webp"
+        "sha256": "f2806f84a3f9d36021238e4c72ec6da45041b1ae18589bed7df6eaecbc4e74f5",
+        "url": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/home.webp"
       },
       {
         "path": "assets/masters/project-screens/tazk-pomodoro.webp",
-        "sha256": "056db294a428aee2417ee483042bf351378dae5916427382c3f36daeb59f60d5",
-        "url": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/pomodoro.webp"
+        "sha256": "792bc508cd88e7b549855d8178759a039b15905578d3327c19c61e9966aaf129",
+        "url": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/pomodoro.webp"
       },
       {
-        "path": "assets/masters/project-screens/tazk-stats.webp",
-        "sha256": "c7b218cdc34daf719684ef683e0b8fe1c0f35d4ea99efdc814335bcd2b2274b3",
-        "url": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/stats.webp"
+        "path": "assets/masters/project-screens/tazk-money.webp",
+        "sha256": "7361bccf20122bf259b4f637718da0194c4e0426b707b8e5ae4fadb087b390a1",
+        "url": "https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/money.webp"
       }
     ]
   },

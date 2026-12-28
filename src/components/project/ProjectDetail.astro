@@ -32,7 +32,7 @@ const background = featured?.background ?? catalog.recipe.background;
       <h1>{content.title}</h1>
       <p class="detail-summary">{content.summary}</p>
       <div class="detail-actions">
-        {project.links.map((link,index)=><a class:list={["button",{"button-secondary":index>0}]} href={link.url} target="_blank" rel="noreferrer">{link.label?.[locale]??t.detail[link.kind]}</a>)}
+        {project.links.map((link,index)=><a class:list={["button",{"button-secondary":index>0}]} href={locale==="en" ? link.enUrl ?? link.url : link.url} target="_blank" rel="noreferrer">{link.label?.[locale]??t.detail[link.kind]}</a>)}
       </div>
     </header>
   </div>

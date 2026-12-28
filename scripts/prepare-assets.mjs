@@ -165,10 +165,10 @@ async function featuredArt(selected) {
   const featured=selected?JSON.parse(await readFile(path.join(root,"docs/v2/assets/featured-media.json"),"utf8"))
     .filter(item=>featuredProjectIds.includes(item.id)&&!selected.includes(item.id)):[];
   const sources=[
-    {id:"tazk",file:"tazk-home.webp",url:"https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/home.webp",
-      ref:"Repository app screenshot pinned to f7d2997; not recaptured on a local device",background:"#f4f2e8",fit:"contain"},
-    {id:"gamein",file:"gamein-catalog-wide.png",url:"https://gamein-8cq.pages.dev/id/katalog/",
-      ref:"Live public catalog captured 2026-11-15, desktop 1600x900 and independently rendered narrow 600x1100; no UI fabrication",background:"#0b120d",fit:"cover"},
+    {id:"tazk",file:"tazk-home.webp",url:"https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/home.webp",
+      ref:"Tazk 2.7.1 sample data screens from repository revision 6cfb758a, light theme, English",background:"#f4f1ea",fit:"contain"},
+    {id:"gamein",view:"decades",file:"gamein-era-wide.png",tallFile:"gamein-era-tall.png",url:"https://gamein-8cq.pages.dev/en/",
+      ref:"Live English decade explorer, Tennis for Two (1958), captured 2026-12-29 at 1600x900 and independently at 600x1100",background:"#0b120d",fit:"cover"},
     {id:"stackcrate",file:"stackcrate-catalog-wide.png",url:"https://stack-crate.vercel.app/",
       ref:"Live public asset grid captured 2026-11-15, desktop 1600x900 and independently rendered narrow 600x1100; public browsing only",background:"#211b16",fit:"cover"},
     {id:"esp32-laser-door-alarm", file:"esp32-prototipe-meja.jpg",
@@ -183,7 +183,7 @@ async function featuredArt(selected) {
     const {id,background,fit}=source;
     const sourcePath=source.sourcePath??`assets/masters/project-screens/${source.file}`;
     const bytes=await readFile(path.join(root,sourcePath));
-    const screens=id==="tazk"?await Promise.all(["home","pomodoro","stats"].map(async name=>{
+    const screens=id==="tazk"?await Promise.all(["home","pomodoro","money"].map(async name=>{
       const screenPath=`assets/masters/project-screens/tazk-${name}.webp`;
       const screen=await readFile(path.join(root,screenPath));
       return {path:screenPath,sha256:sha(screen),url:source.url.replace("home.webp",`${name}.webp`)};
@@ -195,14 +195,18 @@ async function featuredArt(selected) {
       let capture=await readFile(path.join(root,capturePath));
       let screenFrames;
       if(id==="tazk"&&variant==="wide") {
-        screenFrames=[];
-        const columns=await Promise.all(screens.map(async(screen,index)=>{
-          const {data,info}=await sharp(await readFile(path.join(root,screen.path)))
-            .resize({height:876}).png().toBuffer({resolveWithObject:true});
-          const left=Math.round((1600-(info.width*3+48))/2)+index*(info.width+24);
-          screenFrames[index]={path:screen.path,left,top:12,width:info.width,height:info.height};
-          return {input:data,left,top:12};
-        }));
+        const resized=await Promise.all(screens.map(screen=>sharp(path.join(root,screen.path))
+          .resize({height:876}).png().toBuffer({resolveWithObject:true})));
+        const gap=24;
+        const total=resized.reduce((sum,{info})=>sum+info.width,0)+gap*(screens.length-1);
+        if(total>1600)throw new Error("Tazk screens exceed the featured frame");
+        let left=Math.round((1600-total)/2);
+        screenFrames=resized.map(({info},index)=>{
+          const frame={path:screens[index].path,left,top:12,width:info.width,height:info.height};
+          left+=info.width+gap;
+          return frame;
+        });
+        const columns=resized.map(({data},index)=>({input:data,left:screenFrames[index].left,top:screenFrames[index].top}));
         capture=await sharp({create:{width:1600,height:900,channels:3,background}})
           .composite(columns).png().toBuffer();
       }
@@ -228,7 +232,7 @@ async function featuredArt(selected) {
     record(`featured-${id}`,bytes,{sourcePath,sourceUrl:source.url,sourceRef:source.ref},source.kind??"screenshot",
       source.kind==="photo"?"Photograph from the cited project documentation. Original artwork and trademarks retained.":
         "Actual project UI; underlying product artwork and trademarks retained.",outputs,{caption:source.ref,fit,sources:screens});
-    featured.push({id,view:source.kind==="photo"?"documentation":"catalog",sourcePath,sourceUrl:source.url,sourceRef:source.ref,sourceSha256:sha(bytes),kind:source.kind??"screenshot",fit,background,sources:screens,outputs,
+    featured.push({id,view:source.view??(source.kind==="photo"?"documentation":"catalog"),sourcePath,sourceUrl:source.url,sourceRef:source.ref,sourceSha256:sha(bytes),kind:source.kind??"screenshot",fit,background,sources:screens,outputs,
       ...(source.homeOnly?{homeOnly:true}:{})});
   }
   featured.sort((a,b)=>featuredProjectIds.indexOf(a.id)-featuredProjectIds.indexOf(b.id));

@@ -2,6 +2,18 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadModule } from "./load-module.mjs";
 
+test("both catalogs describe the released Tazk APK and the GameIn era browser",async()=>{
+  const {projects}=await loadModule("data/projects.ts");
+  for(const [locale,spending,count] of [["id",/pengeluaran/i,"1.496"],["en",/spending/i,"1,496"]]){
+    const app=projects.find(p=>p.id==="tazk").content[locale];
+    assert.match(app.status,/2\.7\.1/);
+    assert.match(app.summary,spending);
+    const game=projects.find(p=>p.id==="gamein").content[locale];
+    assert.ok(game.summary.includes(count));
+    assert.match(game.summary,/dekade|decades/i);
+  }
+});
+
 test("catalog keeps the selected works with bilingual content and honest links", async () => {
   const { projects } = await loadModule("data/projects.ts");
   assert.deepEqual(projects.map(p => p.id), ["tazk", "gamein", "stackcrate", "capify", "esp32-laser-door-alarm", "mariokan", "brawl-buddies", "mini-notepad", "czip", "codecraft", "optimizer-ai-web", "portfolio", "portfolio-v1"]);

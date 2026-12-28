@@ -1,19 +1,19 @@
 [
   {
     "id": "tazk",
-    "alt": {"id":"Tiga layar aplikasi Tazk: tugas, timer fokus, dan statistik.","en":"Three Tazk app screens: tasks, focus timer, and statistics."},
-    "recipe": {"kind":"screens","background":"#f4f2e8"},
+    "alt": {"id":"Tazk menampilkan agenda hari ini, timer Pomodoro, dan catatan keuangan dengan data contoh.","en":"Tazk’s Home, Pomodoro, and Money screens with sample tasks and transactions."},
+    "recipe": {"kind":"screens","background":"#f4f1ea"},
     "sources": [
-      {"path":"assets/masters/project-screens/tazk-home.webp","reference":"https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/home.webp","state":"Repository screenshot, not a new device capture"},
-      {"path":"assets/masters/project-screens/tazk-pomodoro.webp","reference":"https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/pomodoro.webp","state":"Repository screenshot, not a new device capture"},
-      {"path":"assets/masters/project-screens/tazk-stats.webp","reference":"https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/f7d299787307fbac84b0c475ecfee14d5883c51a/docs/assets/screens/stats.webp","state":"Repository screenshot, not a new device capture"}
+      {"path":"assets/masters/project-screens/tazk-home.webp","reference":"https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/home.webp","state":"Tazk 2.7.1 repository screenshot with sample data"},
+      {"path":"assets/masters/project-screens/tazk-pomodoro.webp","reference":"https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/pomodoro.webp","state":"Tazk 2.7.1 repository screenshot with sample data"},
+      {"path":"assets/masters/project-screens/tazk-money.webp","reference":"https://raw.githubusercontent.com/MuhammadFaza-DU/Tazk-Android-App/6cfb758a06da7d206dc4b94bf828459d57ade273/docs/assets/screens/money.webp","state":"Tazk 2.7.1 repository screenshot with sample data"}
     ]
   },
   {
     "id":"gamein",
-    "alt":{"id":"Katalog GameIn dengan pencarian, filter, dan daftar game asli.","en":"GameIn catalog with search, filters, and its actual game listing."},
+    "alt":{"id":"Pemilih dekade GameIn menampilkan Tennis for Two tahun 1958 dan foto osiloskopnya.","en":"GameIn’s decade explorer showing Tennis for Two (1958) and its oscilloscope."},
     "recipe":{"kind":"contain","background":"#0a100c"},
-    "sources":[{"path":"assets/masters/catalog/gamein-catalog.png","reference":"https://gamein-8cq.pages.dev/id/katalog/","state":"Public catalog, 1280x800, scroll0, fonts and visible images ready, 2026-11-15"}]
+    "sources":[{"path":"assets/masters/catalog/gamein-era.png","reference":"https://gamein-8cq.pages.dev/en/","state":"Live English decade explorer, 1950s selected, 1280x800, 2026-12-29"}]
   },
   {
     "id":"stackcrate",
