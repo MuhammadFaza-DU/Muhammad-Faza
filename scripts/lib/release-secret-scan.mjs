@@ -2,7 +2,7 @@ const publicNames = new Set(["PUBLIC_PROJECT_COMMENTS_API_URL", "PUBLIC_TURNSTIL
 const syntaxError = () => new Error("Invalid project environment syntax");
 
 export function parsePrivateValues(text) {
-  const result = { privateValues: [], publicNames: [], invalidPublicNames: [] };
+  const result = { privateValues: [], publicNames: [], invalidPublicNames: [], workerSecrets: [] };
   for (const line of text.replace(/^\uFEFF/, "").split(/\r?\n/)) {
     if (!line.trim() || line.trimStart().startsWith("#")) continue;
     const match = /^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/.exec(line.trim());
@@ -21,12 +21,23 @@ export function parsePrivateValues(text) {
     if (/[$\\\r\n]/.test(value)) throw syntaxError();
     if (publicNames.has(name)) result.publicNames.push(name);
     else {
+      if (name === "TURNSTILE_SECRET" || name === "ABUSE_HASH_SALT") {
+        result.workerSecrets.push([name, value]);
+      }
       if (name.startsWith("PUBLIC_")) result.invalidPublicNames.push(name);
       if (value) result.privateValues.push(value);
     }
   }
   result.privateValues = [...new Set(result.privateValues)];
   return result;
+}
+
+export function hasWorkerSecrets(sources) {
+  const entries = sources.flatMap(source => source.workerSecrets);
+  const { TURNSTILE_SECRET: secret, ABUSE_HASH_SALT: salt } = Object.fromEntries(entries);
+  return entries.length === 2 && Boolean(secret && salt) && secret !== salt
+    && secret.length >= 32 && !secret.includes("0000000000000000000000000000000")
+    && salt.length >= 32;
 }
 
 function representations(values) {

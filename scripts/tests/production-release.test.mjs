@@ -28,6 +28,18 @@ test("built routes identify the new production domain as their canonical origin"
   }
 });
 
+test("project pages load comments through the portfolio without intercepting other pages", () => {
+  const worker = JSON.parse(readFileSync("services/comments/wrangler.jsonc", "utf8"));
+  const details = files("dist").filter(path => /[\\/](id|en)[\\/]project[\\/][^\\/]+[\\/]index\.html$/.test(path));
+  assert.ok(details.length >= 2);
+  for (const path of details) {
+    const html = readFileSync(path, "utf8");
+    assert.equal(/data-comments-api="([^"]*)"/.exec(html)?.[1], site, path);
+  }
+  assert.equal(worker.workers_dev, true);
+  assert.deepEqual(worker.routes, [{pattern:"mfazaa.my.id/v1/projects/*",zone_name:"mfazaa.my.id"}]);
+});
+
 test("real Worker preflight permits exact production hosts and keeps local review support", async () => {
   for (const origin of [site, pages, "http://127.0.0.1:4321", "http://localhost:4321"]) {
     const response = await handleRequest(new Request(

@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, lstatSync } from "node:fs";
 import { relative, resolve } from "node:path";
-import { parsePrivateValues, scanBytes, redact } from "./lib/release-secret-scan.mjs";
+import { hasWorkerSecrets, parsePrivateValues, scanBytes, redact } from "./lib/release-secret-scan.mjs";
 
 const root = process.cwd();
 const sources = [".env", ".env.local", "services/comments/.dev.vars"];
@@ -13,13 +13,19 @@ const summary = {
 };
 // Only sanitized metadata leaves this process. Never echo errors from env/Git.
 try {
+  const inputs = [];
   for (const path of sources) {
     if (!existsSync(path)) { summary.missingEnvFiles.push(path); continue; }
-    const parsed = parsePrivateValues(readFileSync(path, "utf8"));
+    inputs.push(parsePrivateValues(readFileSync(path, "utf8")));
+    summary.envFilesRead++;
+  }
+  if (process.argv.includes("--worker-secrets-stdin")) {
+    inputs.push(parsePrivateValues(readFileSync(0, "utf8")));
+  }
+  for (const parsed of inputs) {
     privateValues.push(...parsed.privateValues);
     summary.publicNames.push(...parsed.publicNames);
     summary.invalidPublicNames.push(...parsed.invalidPublicNames);
-    summary.envFilesRead++;
   }
   privateValues = [...new Set(privateValues)];
   summary.privateValuesCompared = privateValues.length;
@@ -67,7 +73,7 @@ try {
     inspect(path, git(["cat-file", "blob", oid]), "history");
     summary.gitHistoryBlobsScanned++;
   }
-  if (!privateValues.length) summary.errors.push("No private project values available for exact comparison");
+  if (!hasWorkerSecrets(inputs)) summary.errors.push("Both distinct Worker secrets are required for exact comparison");
   summary.passed = !summary.findings.length && !summary.errors.length && !summary.invalidPublicNames.length;
 } catch {
   summary.errors.push("Local audit could not complete; raw error suppressed to protect credentials");

@@ -143,10 +143,18 @@ allowed origins/hostnames, and Turnstile widget hostnames together. Rebuild the
 frontend after changing public environment values. Keep origin matching exact,
 rather than allowing arbitrary preview domains.
 
+The comments Worker handles `mfazaa.my.id/v1/projects/*`. Keep the previous
+`workers.dev` endpoint available for older clients. Verify the route before
+publishing the frontend. Other paths stay on Pages.
+
 `check:release-secrets` compares private project values locally against the
 working source, public/build output, index, and reachable Git history. It emits
 redacted findings and fails closed on unsupported environment syntax. It cannot
-verify secrets that are unavailable locally.
+verify secrets that are unavailable locally. Supply both current Worker secrets
+once, each at least 32 characters. A trusted secret manager can pipe the two
+dotenv assignments directly to `node scripts/check-release-secrets.mjs --worker-secrets-stdin`.
+Review the checkout before granting access. Never pass values in command
+arguments, logs, public configuration, or the build environment.
 
 ## Copyright and permission
 

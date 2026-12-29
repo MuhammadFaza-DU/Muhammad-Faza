@@ -5,6 +5,9 @@
   "account_id": "45d59e780b7aa28dbc45f6c7246d8e95",
   "compatibility_date": "2026-10-30",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "mfazaa.my.id/v1/projects/*", "zone_name": "mfazaa.my.id" }
+  ],
   "preview_urls": false,
   "observability": { "enabled": false },
   "vars": {

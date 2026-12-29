@@ -9,6 +9,18 @@ test("secret scan library exists", () => assert.equal(existsSync(libraryPath), t
 if (existsSync(libraryPath)) {
   const { parsePrivateValues, scanBytes, redact } = await import(pathToFileURL(`${process.cwd()}/${libraryPath}`).href);
   const fake = "synthetic-private-value-for-scanner-394857";
+  test("release requires both distinct Worker secrets, not an arbitrary private setting", async () => {
+    const { hasWorkerSecrets } = await import("../../scripts/lib/release-secret-scan.mjs");
+    const salt = "0123456789abcdef".repeat(4);
+    const valid = `TURNSTILE_SECRET=${fake}\nABUSE_HASH_SALT=${salt}`;
+    assert.equal(typeof hasWorkerSecrets, "function");
+    assert.ok(hasWorkerSecrets([parsePrivateValues(valid)]));
+    for (const input of ["", `OTHER=${fake}`, `TURNSTILE_SECRET=${fake}`, `ABUSE_HASH_SALT=${salt}`,
+      `TURNSTILE_SECRET=${fake}\nABUSE_HASH_SALT=${fake}`, `${valid}\nTURNSTILE_SECRET=${salt}`,
+      `TURNSTILE_SECRET=${fake}\nABUSE_HASH_SALT=replace-with-local-random-value`]) {
+      assert.equal(hasWorkerSecrets([parsePrivateValues(input)]), false);
+    }
+  });
   test("only explicit public identifiers are excluded from private exact matching", () => {
     const parsed = parsePrivateValues(`PUBLIC_PROJECT_COMMENTS_API_URL=https://api.invalid
 PUBLIC_TURNSTILE_SITE_KEY=public-site-key
